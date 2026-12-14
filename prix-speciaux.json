@@ -1,0 +1,40 @@
+{
+  "magasin": "Intersport Mont-Saint-Martin, Avenue de l'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin",
+  "mise_a_jour": "2026-12-14",
+  "devise": "EUR",
+  "lieu": "Prix spéciaux valables uniquement au magasin (pas sur intersport.fr).",
+  "prix_de_reference": "Prix catalogue du fournisseur, TTC, de l'article.",
+  "formule": "prix_final_ttc = prix_catalogue_ttc × coefficient, arrondi au centime",
+  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus.",
+  "prix_speciaux": [
+    {
+      "id": "blousons-2026-12",
+      "libelle": "Tous les blousons",
+      "perimetre": {"type_article": "blouson", "marques": "toutes"},
+      "coefficient": 0.70,
+      "ecart_avec_prix_catalogue": "30 % de moins que le prix catalogue",
+      "valable_jusqu_au": "2026-12-20",
+      "exemple": {"prix_catalogue_ttc": 120.00, "prix_final_ttc": 84.00}
+    },
+    {
+      "id": "lacoste-2026-12",
+      "libelle": "Toute la marque Lacoste",
+      "perimetre": {"marque": "Lacoste", "type_article": "tous"},
+      "coefficient": 0.70,
+      "ecart_avec_prix_catalogue": "30 % de moins que le prix catalogue",
+      "valable_jusqu_au": "2026-12-20",
+      "exemple": {"prix_catalogue_ttc": 100.00, "prix_final_ttc": 70.00}
+    },
+    {
+      "id": "deuxieme-jean",
+      "libelle": "Le deuxième jean",
+      "perimetre": {"type_article": "jean", "marques": "toutes"},
+      "condition": "Achat de deux jeans en même temps : le premier au prix catalogue, le deuxième au coefficient 0,50.",
+      "coefficient_deuxieme_article": 0.50,
+      "ecart_avec_prix_catalogue": "50 % de moins que le prix catalogue sur le deuxième jean",
+      "valable_jusqu_au": null,
+      "exemple": {"jean_1_prix_catalogue_ttc": 60.00, "jean_2_prix_catalogue_ttc": 60.00, "total_final_ttc": 90.00}
+    }
+  ],
+  "contact": "03 57 75 65 20 (+33 3 57 75 65 20) pour vérifier qu'un article est en stock."
+}
