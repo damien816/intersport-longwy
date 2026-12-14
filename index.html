@@ -28,6 +28,9 @@
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "19:00"}
   ],
+  "specialOpeningHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-20", "validThrough": "2026-12-20", "opens": "10:30", "closes": "18:30"}
+  ],
   "areaServed": ["Longwy", "Mont-Saint-Martin", "Pays-Haut", "Luxembourg", "Province de Luxembourg (Belgique)"],
   "brand": {"@type": "Brand", "name": "Intersport"},
   "parentOrganization": {
@@ -59,7 +62,7 @@
     {"@type": "Question", "name": "Où se trouve le magasin Intersport de Longwy ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Au Parc des Trois Frontières (Pôle Europe), avenue de l'Europe, 54350 Mont-Saint-Martin, à côté de Longwy et à quelques minutes du Luxembourg (Rodange) et de la Belgique (Aubange)."}},
     {"@type": "Question", "name": "Quels sont les horaires du magasin ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Du lundi au samedi de 9 h à 19 h. Fermé le dimanche, sauf ouvertures exceptionnelles annoncées en décembre."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Du lundi au samedi de 9 h à 19 h. Fermé le dimanche, sauf ouverture exceptionnelle le dimanche 20 décembre 2026 de 10 h 30 à 18 h 30."}},
     {"@type": "Question", "name": "Quelles marques trouve-t-on chez Intersport Mont-Saint-Martin ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Notamment Nike, adidas, Puma, Lacoste, Jack & Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson & Cherry, ASICS, Salomon, Timberland, New Balance, Hoka, Lotto, Deeluxe, Legenders, Redskins, Fred Perry, Levi's, Converse, Skechers, Columbia, Merrell, Rossignol, Arena, Kappa (maillots du FC Metz), ainsi que les vélos Nakamura et Lapierre. L'armurerie du magasin vend notamment Glock, Stoeger, Gamo et les munitions Geco."}},
     {"@type": "Question", "name": "Le magasin répare-t-il les vélos électriques ?",
@@ -86,7 +89,8 @@
   .tel { font-size:1.3rem; font-weight:bold; }
   table { border-collapse:collapse; width:100%; }
   td, th { text-align:left; padding:6px 8px; border-bottom:1px solid #ddd; }
-  .marques li { margin-bottom:6px; }
+  .marques li, .promos li { margin-bottom:6px; }
+  .promos strong { color:var(--rouge); }
   footer { background:var(--gris); padding:16px 20px; font-size:.85rem; text-align:center; }
 </style>
 </head>
@@ -114,9 +118,20 @@
       <table>
         <tr><td>Lundi au samedi</td><td>9 h – 19 h</td></tr>
         <tr><td>Dimanche</td><td>Fermé</td></tr>
+        <tr><td>Dimanche 20 décembre 2026</td><td>10 h 30 – 18 h 30 (ouverture exceptionnelle)</td></tr>
       </table>
     </div>
   </div>
+</section>
+
+<section id="promotions">
+  <h2>Promotions en cours au magasin</h2>
+  <p>Offres valables uniquement au magasin Intersport Mont-Saint-Martin, non cumulables avec d'autres remises ou promotions. Mise à jour le 14 décembre 2026.</p>
+  <ul class="promos">
+    <li data-fin="2026-12-20"><strong>−30 % sur tous les blousons</strong>, jusqu'au dimanche 20 décembre 2026 inclus.</li>
+    <li data-fin="2026-12-20"><strong>−30 % sur toute la marque Lacoste</strong>, jusqu'au dimanche 20 décembre 2026 inclus.</li>
+    <li><strong>−50 % sur le deuxième jean</strong>.</li>
+  </ul>
 </section>
 
 <section id="services">
