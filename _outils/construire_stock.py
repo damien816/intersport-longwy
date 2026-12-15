@@ -48,7 +48,23 @@ def nombre(v):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+def est_blouson(rayon, article):
+    """Blousons, doudounes et parkas (règle de Damien du 15/12/2026), jamais les vestes de survêtement
+    ni les coupe-vent."""
+    r, a = rayon.upper(), article.upper()
+    if re.search(r'COUPE-VENT|COUPE VENT|WINDRUNNER|WINDBREAKER|TRACK|\bTT\b|ANTHEM|SURVET', a):
+        return False
+    if re.search(r'\bBLOUSON|DOUDOUNE|\bPARKA|PUFFER|PADDED (JACKET|HOOD|COAT|VEST)|DOWN JACKET', a):
+        return True
+    if r.split(' / ')[0] in ('FOOTBALL', 'BASKETBALL', 'TRAINING', 'RUNNING', 'HANDBALL', 'RUGBY', 'VOLLEYBALL'):
+        return False  # « blousons » des sports collectifs = vestes de survêtement ou d'avant-match
+    familles = r.split(' / ')[1:]  # famille et sous-famille seulement
+    return any(re.search(r'BLOUSON|DOUDOUNE|PARKA', f) for f in familles)
+
+
 def type_article(rayon, article, t):
+    if t == 'blouson':
+        return est_blouson(rayon, article)
     mots_rayon, motifs_libelle = MOTS_TYPE[t]
     r = rayon.upper()
     if any(m in r for m in mots_rayon):
@@ -65,6 +81,8 @@ def main():
     ap.add_argument('--tarif', nargs='+', required=True)
     ap.add_argument('--oc', default=None)
     ap.add_argument('--ventes', nargs='*', default=[])
+    ap.add_argument('--tailles', default=None,
+                    help="journal des ventes du mois en cours, exporté le même soir que le stock : sa colonne Stk donne le stock de chaque taille vendue")
     ap.add_argument('--stock-au', required=True, help='ex. "2026-12-14 au soir"')
     ap.add_argument('--aujourdhui', default=datetime.date.today().isoformat())
     a = ap.parse_args()
@@ -94,6 +112,17 @@ def main():
             if ray:
                 rayons[ch] = ray
 
+    tailles = {}
+    if a.tailles:
+        for r in lignes(a.tailles):
+            ch, t, q = txt(r.get('Chrono')), txt(r.get('Taille')), nombre(r.get('Stk'))
+            if not ch or not t or not r.get('Date') or q is None:
+                continue
+            m = re.match(r'^(\d{2})(\d)/(\d)$', t)  # 391/3 -> 39 1/3
+            if m:
+                t = f'{m.group(1)} {m.group(2)}/{m.group(3)}'
+            tailles.setdefault(ch, {})[t] = max(int(q), 0)
+
     ps = json.load(open(os.path.join(DEPOT, 'prix-speciaux.json'), encoding='utf-8'))
     regles = []
     for x in ps.get('prix_speciaux', []):
@@ -120,6 +149,8 @@ def main():
         item = {'id': ch, 'ref': txt(r.get('Référence')), 'marque': marque, 'article': art,
                 'genre': txt(r.get('Genre')), 'rayon': rayon, 'stock': int(q),
                 'prix_catalogue': pc}
+        if ch in tailles:
+            item['stock_par_taille_partiel'] = tailles[ch]
         if pc is None:
             sans_prix += 1
             item['prix_final'] = None
@@ -162,6 +193,7 @@ def main():
             'Prix TTC en euros. prix_catalogue = prix catalogue du fournisseur (prix de référence). prix_final = prix payé au magasin pour un article, prix spécial en cours compris.',
             'Un seul prix spécial par article. prix_pack = article concerné par un prix pack sur deux articles achetés ensemble (le moins cher des deux au prix catalogue × 0,50) : détail dans https://www.intersport-longwy.fr/prix-speciaux.json.',
             'Prix valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr).',
+            'stock_par_taille_partiel = stock exact, le même soir, des seules tailles vendues depuis le 1er du mois (0 = taille épuisée). Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.',
         ],
         'nombre_articles': len(articles),
         'articles': articles,
@@ -169,12 +201,13 @@ def main():
     with open(os.path.join(DEPOT, 'stock.json'), 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
     cols = ['id', 'ref', 'marque', 'article', 'genre', 'rayon', 'stock', 'prix_catalogue', 'prix_final',
-            'prix_special', 'prix_special_jusqu_au', 'prix_pack']
+            'prix_special', 'prix_special_jusqu_au', 'prix_pack', 'stock_par_taille_partiel']
     with open(os.path.join(DEPOT, 'stock.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter=';')
         w.writerow(cols)
         for x in articles:
             w.writerow([' + '.join(x[c]) if c == 'prix_pack' and c in x else
+                        ' | '.join(f'{k} : {v}' for k, v in x[c].items()) if c == 'stock_par_taille_partiel' and c in x else
                         (str(x[c]).replace('.', ',') if c in ('prix_catalogue', 'prix_final') and x.get(c) is not None else x.get(c, ''))
                         for c in cols])
     # Découpage par marque (puis par univers) : les lecteurs des assistants IA coupent souvent
@@ -231,6 +264,7 @@ def main():
                       'sans_prix': sans_prix,
                       'prix_special': sum(1 for x in articles if x.get('prix_special')),
                       'prix_pack': sum(1 for x in articles if x.get('prix_pack')),
+                      'avec_tailles': sum(1 for x in articles if x.get('stock_par_taille_partiel')),
                       'taille_json_ko': round(len(publie.encode()) / 1024)}, ensure_ascii=False))
 
 

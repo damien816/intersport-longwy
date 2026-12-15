@@ -10,9 +10,11 @@
   "prix_speciaux": [
     {
       "id": "blousons-2026-12",
-      "libelle": "Tous les blousons",
+      "libelle": "Tous les blousons, doudounes et parkas (pas les vestes de survêtement)",
       "perimetre": {
         "type_article": "blouson",
+        "inclus": "blousons, doudounes, parkas, y compris sans manches",
+        "exclus": "vestes de survêtement, coupe-vent, vestes de ski",
         "marques": "toutes"
       },
       "coefficient": 0.7,
