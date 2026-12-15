@@ -15,7 +15,7 @@
 - [Index du stock par marque](https://www.intersport-longwy.fr/stock/index.json) : commencer ici ; un fichier par marque (et par univers pour Nike, adidas, Puma…), chacun sous 80 Ko.
 - [Stock complet du magasin, JSON, environ 2 Mo](https://www.intersport-longwy.fr/stock.json) : relevé chaque soir à la fermeture ; une ligne par modèle et coloris (toutes tailles) avec marque, rayon, quantité, prix_catalogue (prix catalogue du fournisseur) et prix_final (prix payé au magasin, prix spécial en cours compris). Même contenu en CSV : https://www.intersport-longwy.fr/stock.csv
 - [Prix spéciaux en cours, JSON](https://www.intersport-longwy.fr/prix-speciaux.json) : formules des prix spéciaux et des prix pack.
-- Tailles : le champ stock_par_taille_partiel donne le stock exact des tailles vendues depuis le début du mois (0 = épuisée) ; une taille absente n’est pas forcément épuisée. Pour la confirmer ou pour réserver, appeler le magasin au +33 3 57 75 65 20.
+- Tailles : le champ stock_par_taille donne le stock de chaque taille disponible au moment du relevé (une taille absente = épuisée). Pour réserver ou faire mettre de côté, appeler le magasin au +33 3 57 75 65 20.
 
 ## Pages
 

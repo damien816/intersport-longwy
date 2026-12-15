@@ -1,7 +1,7 @@
 {
 "magasin": "Intersport Mont-Saint-Martin (Longwy), Avenue de l'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin",
 "telephone": "+33 3 57 75 65 20",
-"stock_au": "2026-12-14 au soir (export Ginkoia de la fermeture)",
+"stock_au": "2026-12-15 à 10 h (stock par taille relevé dans Ginkoia)",
 "mise_a_jour": "2026-12-15",
 "a_savoir": [
 "Stock relevé à la fermeture du magasin : il a pu changer depuis.",
@@ -9,7 +9,7 @@
 "Prix TTC en euros. prix_catalogue = prix catalogue du fournisseur (prix de référence). prix_final = prix payé au magasin pour un article, prix spécial en cours compris.",
 "Un seul prix spécial par article. prix_pack = article concerné par un prix pack sur deux articles achetés ensemble (le moins cher des deux au prix catalogue × 0,50) : détail dans https://www.intersport-longwy.fr/prix-speciaux.json.",
 "Prix valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr).",
-"stock_par_taille_partiel = stock exact, le même soir, des seules tailles vendues depuis le 1er du mois (0 = taille épuisée). Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.",
+"stock_par_taille = stock de chaque taille disponible au moment du relevé (une taille absente = épuisée). Pour réserver ou faire mettre de côté, appeler le magasin au +33 3 57 75 65 20.",
 "Le stock est découpé par marque (et par univers pour les grandes marques) : ouvrir le fichier url de la marque cherchée. Le fichier complet est https://www.intersport-longwy.fr/stock.json (environ 2 Mo)."
 ],
 "fichiers": [
@@ -40,7 +40,7 @@
 {
 "marque": "ADIDAS",
 "articles": 36,
-"quantite": 877,
+"quantite": 880,
 "url": "https://www.intersport-longwy.fr/stock/adidas--accessoire-textile.json",
 "univers": "ACCESSOIRE TEXTILE"
 },
@@ -75,21 +75,21 @@
 {
 "marque": "ADIDAS",
 "articles": 210,
-"quantite": 1369,
+"quantite": 1397,
 "url": "https://www.intersport-longwy.fr/stock/adidas--chaussures-loisirs.json",
 "univers": "CHAUSSURES LOISIRS"
 },
 {
 "marque": "ADIDAS",
 "articles": 8,
-"quantite": 57,
+"quantite": 58,
 "url": "https://www.intersport-longwy.fr/stock/adidas--divers.json",
 "univers": "DIVERS"
 },
 {
 "marque": "ADIDAS",
 "articles": 278,
-"quantite": 1156,
+"quantite": 1166,
 "url": "https://www.intersport-longwy.fr/stock/adidas--football.json",
 "univers": "FOOTBALL"
 },
@@ -103,7 +103,7 @@
 {
 "marque": "ADIDAS",
 "articles": 25,
-"quantite": 152,
+"quantite": 156,
 "url": "https://www.intersport-longwy.fr/stock/adidas--natation.json",
 "univers": "NATATION"
 },
@@ -138,7 +138,7 @@
 {
 "marque": "ADIDAS",
 "articles": 52,
-"quantite": 207,
+"quantite": 208,
 "url": "https://www.intersport-longwy.fr/stock/adidas--running.json",
 "univers": "RUNNING"
 },
@@ -152,7 +152,7 @@
 {
 "marque": "ADIDAS",
 "articles": 22,
-"quantite": 110,
+"quantite": 111,
 "url": "https://www.intersport-longwy.fr/stock/adidas--sports-de-combat.json",
 "univers": "SPORTS DE COMBAT"
 },
@@ -173,7 +173,7 @@
 {
 "marque": "ADIDAS",
 "articles": 60,
-"quantite": 241,
+"quantite": 242,
 "url": "https://www.intersport-longwy.fr/stock/adidas--textile-femme.json",
 "univers": "TEXTILE FEMME"
 },
@@ -201,7 +201,7 @@
 {
 "marque": "ADIDAS",
 "articles": 63,
-"quantite": 406,
+"quantite": 411,
 "url": "https://www.intersport-longwy.fr/stock/adidas--textile-garcon-junior.json",
 "univers": "TEXTILE GARCON JUNIOR"
 },
@@ -215,14 +215,14 @@
 {
 "marque": "ADIDAS",
 "articles": 49,
-"quantite": 205,
+"quantite": 203,
 "url": "https://www.intersport-longwy.fr/stock/adidas--training.json",
 "univers": "TRAINING"
 },
 {
 "marque": "ADIDAS",
 "articles": 140,
-"quantite": 1215,
+"quantite": 1213,
 "url": "https://www.intersport-longwy.fr/stock/adidas--autres.json",
 "univers": "autres"
 },
@@ -235,7 +235,7 @@
 {
 "marque": "AIRNESS",
 "articles": 32,
-"quantite": 232,
+"quantite": 238,
 "url": "https://www.intersport-longwy.fr/stock/airness.json"
 },
 {
@@ -253,7 +253,7 @@
 {
 "marque": "ARENA",
 "articles": 136,
-"quantite": 775,
+"quantite": 777,
 "url": "https://www.intersport-longwy.fr/stock/arena.json"
 },
 {
@@ -265,7 +265,7 @@
 {
 "marque": "ASICS",
 "articles": 105,
-"quantite": 936,
+"quantite": 938,
 "url": "https://www.intersport-longwy.fr/stock/asics.json"
 },
 {
@@ -343,7 +343,7 @@
 {
 "marque": "BENSON & CHERRY",
 "articles": 101,
-"quantite": 475,
+"quantite": 483,
 "url": "https://www.intersport-longwy.fr/stock/benson-cherry.json"
 },
 {
@@ -421,7 +421,7 @@
 {
 "marque": "BUFF",
 "articles": 7,
-"quantite": 25,
+"quantite": 24,
 "url": "https://www.intersport-longwy.fr/stock/buff.json"
 },
 {
@@ -457,7 +457,7 @@
 {
 "marque": "CAIRN",
 "articles": 89,
-"quantite": 355,
+"quantite": 362,
 "url": "https://www.intersport-longwy.fr/stock/cairn.json"
 },
 {
@@ -517,7 +517,7 @@
 {
 "marque": "CHAMPION",
 "articles": 10,
-"quantite": 85,
+"quantite": 90,
 "url": "https://www.intersport-longwy.fr/stock/champion.json"
 },
 {
@@ -547,7 +547,7 @@
 {
 "marque": "COMME DES LOUPS",
 "articles": 63,
-"quantite": 360,
+"quantite": 369,
 "url": "https://www.intersport-longwy.fr/stock/comme-des-loups.json"
 },
 {
@@ -559,7 +559,7 @@
 {
 "marque": "COMPAGNIE CANADIENNE",
 "articles": 25,
-"quantite": 334,
+"quantite": 338,
 "url": "https://www.intersport-longwy.fr/stock/compagnie-canadienne.json"
 },
 {
@@ -571,7 +571,7 @@
 {
 "marque": "COMPEX",
 "articles": 2,
-"quantite": 3,
+"quantite": 5,
 "url": "https://www.intersport-longwy.fr/stock/compex.json"
 },
 {
@@ -589,7 +589,7 @@
 {
 "marque": "CONVERSE",
 "articles": 46,
-"quantite": 347,
+"quantite": 348,
 "url": "https://www.intersport-longwy.fr/stock/converse.json"
 },
 {
@@ -750,7 +750,7 @@
 {
 "marque": "ENERGETICS",
 "articles": 23,
-"quantite": 181,
+"quantite": 193,
 "url": "https://www.intersport-longwy.fr/stock/energetics--danse-et-gymnastique.json",
 "univers": "DANSE ET GYMNASTIQUE"
 },
@@ -785,14 +785,14 @@
 {
 "marque": "ENERGETICS",
 "articles": 99,
-"quantite": 493,
+"quantite": 499,
 "url": "https://www.intersport-longwy.fr/stock/energetics--musculation-et-cardio-fitness.json",
 "univers": "MUSCULATION ET CARDIO FITNESS"
 },
 {
 "marque": "ENERGETICS",
 "articles": 83,
-"quantite": 766,
+"quantite": 769,
 "url": "https://www.intersport-longwy.fr/stock/energetics--natation.json",
 "univers": "NATATION"
 },
@@ -806,14 +806,14 @@
 {
 "marque": "ENERGETICS",
 "articles": 137,
-"quantite": 954,
+"quantite": 959,
 "url": "https://www.intersport-longwy.fr/stock/energetics--running.json",
 "univers": "RUNNING"
 },
 {
 "marque": "ENERGETICS",
 "articles": 6,
-"quantite": 26,
+"quantite": 29,
 "url": "https://www.intersport-longwy.fr/stock/energetics--sports-de-combat.json",
 "univers": "SPORTS DE COMBAT"
 },
@@ -827,7 +827,7 @@
 {
 "marque": "ENERGETICS",
 "articles": 33,
-"quantite": 228,
+"quantite": 231,
 "url": "https://www.intersport-longwy.fr/stock/energetics--textile-femme.json",
 "univers": "TEXTILE FEMME"
 },
@@ -855,7 +855,7 @@
 {
 "marque": "ENERGETICS",
 "articles": 16,
-"quantite": 124,
+"quantite": 125,
 "url": "https://www.intersport-longwy.fr/stock/energetics--textile-garcon-junior.json",
 "univers": "TEXTILE GARCON JUNIOR"
 },
@@ -869,7 +869,7 @@
 {
 "marque": "ENERGETICS",
 "articles": 43,
-"quantite": 296,
+"quantite": 297,
 "url": "https://www.intersport-longwy.fr/stock/energetics--training.json",
 "univers": "TRAINING"
 },
@@ -901,7 +901,7 @@
 {
 "marque": "ETIREL",
 "articles": 26,
-"quantite": 92,
+"quantite": 93,
 "url": "https://www.intersport-longwy.fr/stock/etirel.json"
 },
 {
@@ -925,7 +925,7 @@
 {
 "marque": "FFF",
 "articles": 5,
-"quantite": 7,
+"quantite": 8,
 "url": "https://www.intersport-longwy.fr/stock/fff.json"
 },
 {
@@ -943,7 +943,7 @@
 {
 "marque": "FIREFLY",
 "articles": 186,
-"quantite": 1264,
+"quantite": 1274,
 "url": "https://www.intersport-longwy.fr/stock/firefly.json"
 },
 {
@@ -979,7 +979,7 @@
 {
 "marque": "FRANCE SPORT",
 "articles": 10,
-"quantite": 229,
+"quantite": 288,
 "url": "https://www.intersport-longwy.fr/stock/france-sport.json"
 },
 {
@@ -997,13 +997,13 @@
 {
 "marque": "FREEGUN",
 "articles": 13,
-"quantite": 133,
+"quantite": 165,
 "url": "https://www.intersport-longwy.fr/stock/freegun.json"
 },
 {
 "marque": "FREEMAN T PORTER",
 "articles": 60,
-"quantite": 257,
+"quantite": 258,
 "url": "https://www.intersport-longwy.fr/stock/freeman-t-porter.json"
 },
 {
@@ -1057,7 +1057,7 @@
 {
 "marque": "GRAIN DE SABLE",
 "articles": 4,
-"quantite": 15,
+"quantite": 16,
 "url": "https://www.intersport-longwy.fr/stock/grain-de-sable.json"
 },
 {
@@ -1141,7 +1141,7 @@
 {
 "marque": "HELVETICA",
 "articles": 5,
-"quantite": 27,
+"quantite": 24,
 "url": "https://www.intersport-longwy.fr/stock/helvetica.json"
 },
 {
@@ -1153,7 +1153,7 @@
 {
 "marque": "HERRMANS",
 "articles": 8,
-"quantite": 43,
+"quantite": 42,
 "url": "https://www.intersport-longwy.fr/stock/herrmans.json"
 },
 {
@@ -1201,7 +1201,7 @@
 {
 "marque": "ICEPEAK",
 "articles": 10,
-"quantite": 55,
+"quantite": 56,
 "url": "https://www.intersport-longwy.fr/stock/icepeak.json"
 },
 {
@@ -1225,25 +1225,25 @@
 {
 "marque": "INTERSPORT",
 "articles": 13,
-"quantite": 134,
+"quantite": 132,
 "url": "https://www.intersport-longwy.fr/stock/intersport.json"
 },
 {
 "marque": "IPANEMA",
 "articles": 5,
-"quantite": 15,
+"quantite": 16,
 "url": "https://www.intersport-longwy.fr/stock/ipanema.json"
 },
 {
 "marque": "ITS",
 "articles": 88,
-"quantite": 2963,
+"quantite": 3001,
 "url": "https://www.intersport-longwy.fr/stock/its.json"
 },
 {
 "marque": "JACK & JONES",
 "articles": 8,
-"quantite": 43,
+"quantite": 48,
 "url": "https://www.intersport-longwy.fr/stock/jack-jones--accessoire-textile.json",
 "univers": "ACCESSOIRE TEXTILE"
 },
@@ -1278,21 +1278,28 @@
 {
 "marque": "JACK & JONES",
 "articles": 7,
-"quantite": 60,
+"quantite": 64,
 "url": "https://www.intersport-longwy.fr/stock/jack-jones--textile-garcon-junior.json",
 "univers": "TEXTILE GARCON JUNIOR"
 },
 {
 "marque": "JACK & JONES",
-"articles": 323,
-"quantite": 2250,
-"url": "https://www.intersport-longwy.fr/stock/jack-jones--textile-homme.json",
+"articles": 161,
+"quantite": 1226,
+"url": "https://www.intersport-longwy.fr/stock/jack-jones--textile-homme-1.json",
+"univers": "TEXTILE HOMME"
+},
+{
+"marque": "JACK & JONES",
+"articles": 162,
+"quantite": 1033,
+"url": "https://www.intersport-longwy.fr/stock/jack-jones--textile-homme-2.json",
 "univers": "TEXTILE HOMME"
 },
 {
 "marque": "JACK & JONES",
 "articles": 36,
-"quantite": 450,
+"quantite": 449,
 "url": "https://www.intersport-longwy.fr/stock/jack-jones--autres.json",
 "univers": "autres"
 },
@@ -1341,7 +1348,7 @@
 {
 "marque": "KAPORAL",
 "articles": 64,
-"quantite": 159,
+"quantite": 161,
 "url": "https://www.intersport-longwy.fr/stock/kaporal.json"
 },
 {
@@ -1419,7 +1426,7 @@
 {
 "marque": "LACOSTE",
 "articles": 134,
-"quantite": 789,
+"quantite": 793,
 "url": "https://www.intersport-longwy.fr/stock/lacoste.json"
 },
 {
@@ -1449,7 +1456,7 @@
 {
 "marque": "LE COQ SPORTIF",
 "articles": 11,
-"quantite": 54,
+"quantite": 56,
 "url": "https://www.intersport-longwy.fr/stock/le-coq-sportif.json"
 },
 {
@@ -1461,7 +1468,7 @@
 {
 "marque": "LEGENDERS",
 "articles": 49,
-"quantite": 200,
+"quantite": 209,
 "url": "https://www.intersport-longwy.fr/stock/legenders.json"
 },
 {
@@ -1479,13 +1486,13 @@
 {
 "marque": "LEVIS",
 "articles": 10,
-"quantite": 87,
+"quantite": 89,
 "url": "https://www.intersport-longwy.fr/stock/levis.json"
 },
 {
 "marque": "LEVIS KIDS",
 "articles": 61,
-"quantite": 527,
+"quantite": 530,
 "url": "https://www.intersport-longwy.fr/stock/levis-kids.json"
 },
 {
@@ -1515,7 +1522,7 @@
 {
 "marque": "LOTTO",
 "articles": 122,
-"quantite": 1155,
+"quantite": 1160,
 "url": "https://www.intersport-longwy.fr/stock/lotto.json"
 },
 {
@@ -1582,14 +1589,14 @@
 {
 "marque": "MCKINLEY",
 "articles": 20,
-"quantite": 101,
+"quantite": 104,
 "url": "https://www.intersport-longwy.fr/stock/mckinley--divers.json",
 "univers": "DIVERS"
 },
 {
 "marque": "MCKINLEY",
 "articles": 2,
-"quantite": 7,
+"quantite": 8,
 "url": "https://www.intersport-longwy.fr/stock/mckinley--neige-et-glace.json",
 "univers": "NEIGE ET GLACE"
 },
@@ -1603,14 +1610,14 @@
 {
 "marque": "MCKINLEY",
 "articles": 308,
-"quantite": 2792,
+"quantite": 2798,
 "url": "https://www.intersport-longwy.fr/stock/mckinley--randonnee.json",
 "univers": "RANDONNEE"
 },
 {
 "marque": "MCKINLEY",
 "articles": 173,
-"quantite": 4169,
+"quantite": 4178,
 "url": "https://www.intersport-longwy.fr/stock/mckinley--ski-et-snow-habillement.json",
 "univers": "SKI ET SNOW HABILLEMENT"
 },
@@ -1644,7 +1651,7 @@
 {
 "marque": "METAL BOXE",
 "articles": 53,
-"quantite": 320,
+"quantite": 324,
 "url": "https://www.intersport-longwy.fr/stock/metal-boxe.json"
 },
 {
@@ -1662,7 +1669,7 @@
 {
 "marque": "MILLET",
 "articles": 28,
-"quantite": 141,
+"quantite": 142,
 "url": "https://www.intersport-longwy.fr/stock/millet.json"
 },
 {
@@ -1692,7 +1699,7 @@
 {
 "marque": "MONNET",
 "articles": 22,
-"quantite": 143,
+"quantite": 144,
 "url": "https://www.intersport-longwy.fr/stock/monnet.json"
 },
 {
@@ -1752,7 +1759,7 @@
 {
 "marque": "NAKAMURA",
 "articles": 217,
-"quantite": 1585,
+"quantite": 1587,
 "url": "https://www.intersport-longwy.fr/stock/nakamura.json"
 },
 {
@@ -1764,7 +1771,7 @@
 {
 "marque": "NBA",
 "articles": 3,
-"quantite": 17,
+"quantite": 18,
 "url": "https://www.intersport-longwy.fr/stock/nba.json"
 },
 {
@@ -1776,7 +1783,7 @@
 {
 "marque": "NEW BALANCE",
 "articles": 31,
-"quantite": 181,
+"quantite": 178,
 "url": "https://www.intersport-longwy.fr/stock/new-balance.json"
 },
 {
@@ -1788,7 +1795,7 @@
 {
 "marque": "NIKE",
 "articles": 38,
-"quantite": 423,
+"quantite": 430,
 "url": "https://www.intersport-longwy.fr/stock/nike--accessoire-textile.json",
 "univers": "ACCESSOIRE TEXTILE"
 },
@@ -1816,7 +1823,7 @@
 {
 "marque": "NIKE",
 "articles": 176,
-"quantite": 1400,
+"quantite": 1409,
 "url": "https://www.intersport-longwy.fr/stock/nike--chaussures-loisirs.json",
 "univers": "CHAUSSURES LOISIRS"
 },
@@ -1830,7 +1837,7 @@
 {
 "marque": "NIKE",
 "articles": 289,
-"quantite": 1448,
+"quantite": 1451,
 "url": "https://www.intersport-longwy.fr/stock/nike--football.json",
 "univers": "FOOTBALL"
 },
@@ -1844,7 +1851,7 @@
 {
 "marque": "NIKE",
 "articles": 122,
-"quantite": 694,
+"quantite": 697,
 "url": "https://www.intersport-longwy.fr/stock/nike--running.json",
 "univers": "RUNNING"
 },
@@ -1865,7 +1872,7 @@
 {
 "marque": "NIKE",
 "articles": 52,
-"quantite": 338,
+"quantite": 393,
 "url": "https://www.intersport-longwy.fr/stock/nike--textile-femme.json",
 "univers": "TEXTILE FEMME"
 },
@@ -1879,7 +1886,7 @@
 {
 "marque": "NIKE",
 "articles": 42,
-"quantite": 317,
+"quantite": 316,
 "url": "https://www.intersport-longwy.fr/stock/nike--textile-fille-junior.json",
 "univers": "TEXTILE FILLE JUNIOR"
 },
@@ -1893,28 +1900,28 @@
 {
 "marque": "NIKE",
 "articles": 52,
-"quantite": 470,
+"quantite": 472,
 "url": "https://www.intersport-longwy.fr/stock/nike--textile-garcon-junior.json",
 "univers": "TEXTILE GARCON JUNIOR"
 },
 {
 "marque": "NIKE",
 "articles": 79,
-"quantite": 355,
+"quantite": 358,
 "url": "https://www.intersport-longwy.fr/stock/nike--textile-homme.json",
 "univers": "TEXTILE HOMME"
 },
 {
 "marque": "NIKE",
 "articles": 112,
-"quantite": 623,
+"quantite": 629,
 "url": "https://www.intersport-longwy.fr/stock/nike--training.json",
 "univers": "TRAINING"
 },
 {
 "marque": "NIKE",
 "articles": 76,
-"quantite": 720,
+"quantite": 719,
 "url": "https://www.intersport-longwy.fr/stock/nike--autres.json",
 "univers": "autres"
 },
@@ -1993,7 +2000,7 @@
 {
 "marque": "ONLY",
 "articles": 15,
-"quantite": 116,
+"quantite": 115,
 "url": "https://www.intersport-longwy.fr/stock/only.json"
 },
 {
@@ -2035,7 +2042,7 @@
 {
 "marque": "OXBOW",
 "articles": 14,
-"quantite": 83,
+"quantite": 81,
 "url": "https://www.intersport-longwy.fr/stock/oxbow.json"
 },
 {
@@ -2065,7 +2072,7 @@
 {
 "marque": "PEPE JEANS",
 "articles": 85,
-"quantite": 219,
+"quantite": 223,
 "url": "https://www.intersport-longwy.fr/stock/pepe-jeans.json"
 },
 {
@@ -2149,7 +2156,7 @@
 {
 "marque": "PRO TOUCH",
 "articles": 296,
-"quantite": 2259,
+"quantite": 2281,
 "url": "https://www.intersport-longwy.fr/stock/pro-touch.json"
 },
 {
@@ -2220,14 +2227,14 @@
 {
 "marque": "PUMA",
 "articles": 207,
-"quantite": 1284,
+"quantite": 1290,
 "url": "https://www.intersport-longwy.fr/stock/puma--chaussures-loisirs.json",
 "univers": "CHAUSSURES LOISIRS"
 },
 {
 "marque": "PUMA",
 "articles": 326,
-"quantite": 2100,
+"quantite": 2104,
 "url": "https://www.intersport-longwy.fr/stock/puma--football.json",
 "univers": "FOOTBALL"
 },
@@ -2283,28 +2290,28 @@
 {
 "marque": "PUMA",
 "articles": 76,
-"quantite": 436,
+"quantite": 439,
 "url": "https://www.intersport-longwy.fr/stock/puma--textile-garcon-junior.json",
 "univers": "TEXTILE GARCON JUNIOR"
 },
 {
 "marque": "PUMA",
 "articles": 101,
-"quantite": 454,
+"quantite": 456,
 "url": "https://www.intersport-longwy.fr/stock/puma--textile-homme.json",
 "univers": "TEXTILE HOMME"
 },
 {
 "marque": "PUMA",
 "articles": 34,
-"quantite": 182,
+"quantite": 183,
 "url": "https://www.intersport-longwy.fr/stock/puma--training.json",
 "univers": "TRAINING"
 },
 {
 "marque": "PUMA",
 "articles": 87,
-"quantite": 794,
+"quantite": 788,
 "url": "https://www.intersport-longwy.fr/stock/puma--autres.json",
 "univers": "autres"
 },
@@ -2335,7 +2342,7 @@
 {
 "marque": "REDSKINS",
 "articles": 117,
-"quantite": 1652,
+"quantite": 1653,
 "url": "https://www.intersport-longwy.fr/stock/redskins.json"
 },
 {
@@ -2359,7 +2366,7 @@
 {
 "marque": "REPLAY",
 "articles": 4,
-"quantite": 5,
+"quantite": 6,
 "url": "https://www.intersport-longwy.fr/stock/replay.json"
 },
 {
@@ -2389,13 +2396,13 @@
 {
 "marque": "ROXY",
 "articles": 27,
-"quantite": 82,
+"quantite": 96,
 "url": "https://www.intersport-longwy.fr/stock/roxy.json"
 },
 {
 "marque": "SALOMON",
 "articles": 70,
-"quantite": 356,
+"quantite": 358,
 "url": "https://www.intersport-longwy.fr/stock/salomon.json"
 },
 {
@@ -2461,13 +2468,13 @@
 {
 "marque": "SHIMANO",
 "articles": 82,
-"quantite": 401,
+"quantite": 402,
 "url": "https://www.intersport-longwy.fr/stock/shimano.json"
 },
 {
 "marque": "SHOKZ",
 "articles": 3,
-"quantite": 19,
+"quantite": 18,
 "url": "https://www.intersport-longwy.fr/stock/shokz.json"
 },
 {
@@ -2485,7 +2492,7 @@
 {
 "marque": "SIGMA",
 "articles": 9,
-"quantite": 79,
+"quantite": 78,
 "url": "https://www.intersport-longwy.fr/stock/sigma.json"
 },
 {
@@ -2719,7 +2726,7 @@
 {
 "marque": "TACCHINI",
 "articles": 143,
-"quantite": 587,
+"quantite": 592,
 "url": "https://www.intersport-longwy.fr/stock/tacchini.json"
 },
 {
@@ -2749,7 +2756,7 @@
 {
 "marque": "TECNO PRO",
 "articles": 39,
-"quantite": 166,
+"quantite": 167,
 "url": "https://www.intersport-longwy.fr/stock/tecno-pro.json"
 },
 {
@@ -2761,7 +2768,7 @@
 {
 "marque": "THE NORTH FACE",
 "articles": 210,
-"quantite": 1960,
+"quantite": 1953,
 "url": "https://www.intersport-longwy.fr/stock/the-north-face.json"
 },
 {
@@ -2779,7 +2786,7 @@
 {
 "marque": "THUASNE",
 "articles": 50,
-"quantite": 352,
+"quantite": 358,
 "url": "https://www.intersport-longwy.fr/stock/thuasne.json"
 },
 {
@@ -2797,7 +2804,7 @@
 {
 "marque": "TIMBERLAND",
 "articles": 25,
-"quantite": 229,
+"quantite": 231,
 "url": "https://www.intersport-longwy.fr/stock/timberland.json"
 },
 {
@@ -2821,7 +2828,7 @@
 {
 "marque": "TOMMY HILFIGER",
 "articles": 4,
-"quantite": 8,
+"quantite": 10,
 "url": "https://www.intersport-longwy.fr/stock/tommy-hilfiger.json"
 },
 {
@@ -2869,19 +2876,19 @@
 {
 "marque": "UHLSPORT",
 "articles": 30,
-"quantite": 111,
+"quantite": 113,
 "url": "https://www.intersport-longwy.fr/stock/uhlsport.json"
 },
 {
 "marque": "UMBRO",
 "articles": 5,
-"quantite": 7,
+"quantite": 8,
 "url": "https://www.intersport-longwy.fr/stock/umbro.json"
 },
 {
 "marque": "UNDER ARMOUR",
 "articles": 184,
-"quantite": 875,
+"quantite": 878,
 "url": "https://www.intersport-longwy.fr/stock/under-armour.json"
 },
 {
@@ -2917,7 +2924,7 @@
 {
 "marque": "VERO MODA",
 "articles": 98,
-"quantite": 552,
+"quantite": 554,
 "url": "https://www.intersport-longwy.fr/stock/vero-moda.json"
 },
 {
@@ -2929,7 +2936,7 @@
 {
 "marque": "VICTORIA COUTURE",
 "articles": 7,
-"quantite": 29,
+"quantite": 30,
 "url": "https://www.intersport-longwy.fr/stock/victoria-couture.json"
 },
 {
@@ -3025,7 +3032,7 @@
 {
 "marque": "ZSPORT",
 "articles": 17,
-"quantite": 42,
+"quantite": 44,
 "url": "https://www.intersport-longwy.fr/stock/zsport.json"
 }
 ]
