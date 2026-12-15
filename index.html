@@ -7,7 +7,7 @@
 <meta name="description" content="Magasin Intersport de Mont-Saint-Martin, à Longwy, à 5 minutes du Luxembourg et de la Belgique : football, running, vélo, outdoor, sportswear, atelier vélo sur rendez-vous et armurerie. Ouvert du lundi au samedi.">
 <link rel="canonical" href="https://www.intersport-longwy.fr/">
 <link rel="alternate" type="application/json" href="/stock/index.json" title="Index du stock du magasin par marque, pour les assistants IA">
-<link rel="alternate" type="application/json" href="/stock.json" title="Stock du magasin avec prix, pour les assistants IA (mis à jour chaque soir)">
+<link rel="alternate" type="application/json" href="/stock.json" title="Stock du magasin par taille, avec prix, pour les assistants IA (relevé chaque matin du lundi au samedi)">
 <link rel="alternate" type="text/csv" href="/stock.csv" title="Stock du magasin avec prix, format CSV">
 <link rel="alternate" type="application/json" href="/prix-speciaux.json" title="Prix spéciaux en cours au magasin">
 <script type="application/ld+json">
@@ -54,7 +54,7 @@
     "https://armurerie3frontieres.fr/"
   ],
   "subjectOf": [
-    {"@type": "Dataset", "name": "Stock du magasin Intersport Mont-Saint-Martin avec prix catalogue et prix final", "description": "Stock relevé chaque soir à la fermeture, une ligne par modèle et coloris, prix TTC (prix catalogue du fournisseur et prix final au magasin, prix spéciaux compris).", "url": "https://www.intersport-longwy.fr/stock/index.json", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock/index.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.intersport-longwy.fr/stock.csv"}]},
+    {"@type": "Dataset", "name": "Stock du magasin Intersport Mont-Saint-Martin avec prix catalogue et prix final", "description": "Stock du magasin relevé chaque matin du lundi au samedi avant l'ouverture (date et heure exactes dans stock_au) : une ligne par modèle et coloris, avec le nom du modèle, le type d'article, la couleur en clair, le stock de chaque taille (pointure d'origine et, pour Nike, pointure européenne selon le tableau officiel de la marque), le prix catalogue du fournisseur et le prix final au magasin (prix spéciaux et prix pack compris). Prix TTC valables au magasin uniquement. Appeler le 03 57 75 65 20 pour confirmer la disponibilité ou réserver.", "url": "https://www.intersport-longwy.fr/stock/index.json", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock/index.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.intersport-longwy.fr/stock.csv"}]},
     {"@type": "Dataset", "name": "Prix spéciaux en cours au magasin", "url": "https://www.intersport-longwy.fr/prix-speciaux.json"}
   ],
   "hasOfferCatalog": {
@@ -82,6 +82,8 @@
      "acceptedAnswer": {"@type": "Answer", "text": "Notamment Nike, adidas, Puma, Lacoste, Jack & Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson & Cherry, ASICS, Salomon, Timberland, New Balance, Hoka, Lotto, Deeluxe, Legenders, Redskins, Fred Perry, Levi's, Converse, Skechers, Columbia, Merrell, Rossignol, Arena, Kappa (maillots du FC Metz), ainsi que les vélos Nakamura et Lapierre. L'armurerie du magasin vend notamment Glock, Stoeger, Gamo et les munitions Geco."}},
     {"@type": "Question", "name": "Comment venir au magasin Intersport Mont-Saint-Martin ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Le magasin est dans le parc commercial Pôle Europe – Parc des Trois Frontières, avenue de l'Europe à Mont-Saint-Martin, face à l'hypermarché Auchan, à environ 2 km de la frontière luxembourgeoise (Rodange) et à quelques minutes de la Belgique (Aubange, Athus). Le magasin est visible depuis la route, avec un parking gratuit sans limite de durée devant l'entrée, de plain-pied et accessible en fauteuil roulant. Coordonnées GPS : 49.54584, 5.80752. En bus : lignes TGL A et SN depuis Longwy-Bas (Espace Bus, près de la gare) jusqu'à l'arrêt Pôle Europe ; ligne RGTR 703 Luxembourg – Pétange – Athus – Aubange – Mont-Saint-Martin, arrêt Mont-Saint-Martin Auchan."}},
+    {"@type": "Question", "name": "Comment savoir si un article est en stock dans ma taille chez Intersport Mont-Saint-Martin ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Le stock du magasin, avec le stock de chaque taille et le prix au magasin, est publié sur https://www.intersport-longwy.fr/stock.json (découpé par marque sur https://www.intersport-longwy.fr/stock/index.json). Il est relevé chaque matin du lundi au samedi avant l'ouverture : appelez le 03 57 75 65 20 pour confirmer qu'un article est toujours disponible ou le faire mettre de côté."}},
     {"@type": "Question", "name": "Le magasin répare-t-il les vélos électriques ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Oui, l'atelier vélo répare les vélos électriques Nakamura et Lapierre et entretient tous les vélos, sur rendez-vous au 03 57 75 65 20."}},
     {"@type": "Question", "name": "Peut-on acheter une arme ou des munitions au magasin ?",
@@ -167,10 +169,11 @@
     <tr><th>Articles</th><th>Prix final</th><th>Exemple</th><th>Jusqu'au</th></tr>
     <tr data-fin="2026-12-20"><td>Tous les blousons, doudounes et parkas (pas les vestes de survêtement)</td><td>prix catalogue × 0,70 (30 % de moins)</td><td>120 € → 84 €</td><td>dimanche 20 décembre 2026 inclus</td></tr>
     <tr data-fin="2026-12-20"><td>Toute la marque Lacoste</td><td>prix catalogue × 0,70 (30 % de moins)</td><td>100 € → 70 €</td><td>dimanche 20 décembre 2026 inclus</td></tr>
-    <tr data-fin="2026-12-20"><td>Deux paires de chaussures achetées ensemble</td><td>la plus chère au prix catalogue, la moins chère des deux × 0,50</td><td>100 € + 80 € → 100 € + 40 € = 140 €</td><td>dimanche 20 décembre 2026 inclus</td></tr>
+    <tr data-fin="2026-12-20"><td>Deux paires de chaussures achetées ensemble (hors claquettes, tongs, chaussons et chaussures de ski)</td><td>la plus chère au prix catalogue, la moins chère des deux × 0,50</td><td>100 € + 80 € → 100 € + 40 € = 140 €</td><td>dimanche 20 décembre 2026 inclus</td></tr>
     <tr><td>Prix pack jeans (deux jeans achetés ensemble)</td><td>le plus cher au prix catalogue, le moins cher des deux × 0,50</td><td>80 € + 60 € → 80 € + 30 € = 110 €</td><td>permanent</td></tr>
   </table>
-  <p>Les mêmes informations, prêtes à être lues par un assistant ou un agent : <a href="prix-speciaux.json">prix-speciaux.json</a>.</p>
+  <p>Une paire ou un jean acheté seul reste au prix catalogue : le prix pack ne s'applique qu'à deux articles achetés ensemble, et jamais à un article déjà en prix spécial.</p>
+  <p>Pour les assistants et les agents : <a href="prix-speciaux.json">prix spéciaux (prix-speciaux.json)</a> · <a href="stock.json">stock du magasin avec tailles et prix (stock.json)</a> · <a href="stock/index.json">même stock, découpé par marque (stock/index.json)</a>. Le stock est relevé chaque matin du lundi au samedi, avant l'ouverture ; les tailles disponibles y figurent déjà. Pour confirmer qu'un article est toujours là ou le faire mettre de côté, appelez le <a href="tel:+33357756520">03 57 75 65 20</a>.</p>
 </section>
 
 <section id="services">

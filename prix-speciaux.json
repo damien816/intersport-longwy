@@ -2,11 +2,11 @@
   "magasin": "Intersport Mont-Saint-Martin, Avenue de l'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin",
   "mise_a_jour": "2026-12-15",
   "devise": "EUR",
-  "lieu": "Prix spéciaux valables uniquement au magasin (pas sur intersport.fr).",
+  "lieu": "Prix spéciaux valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr ni dans un autre magasin).",
   "prix_de_reference": "Prix catalogue du fournisseur, TTC, de l'article.",
   "formule": "prix_final_ttc = prix_catalogue_ttc × coefficient, arrondi au centime",
-  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus.",
-  "stock": "https://www.intersport-longwy.fr/stock.json : stock du magasin, avec prix_catalogue et prix_final déjà calculés pour chaque article.",
+  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus. Un article déjà en prix spécial (blousons, Lacoste, prix magasin permanent) n'entre pas dans un prix pack.",
+  "stock": "https://www.intersport-longwy.fr/stock.json (index par marque : https://www.intersport-longwy.fr/stock/index.json) : stock du magasin, avec prix_catalogue, prix_final et, pour les articles concernés, prix_pack déjà calculés pour chaque article.",
   "prix_speciaux": [
     {
       "id": "blousons-2026-12",
@@ -42,12 +42,22 @@
     },
     {
       "id": "pack-chaussures-2026-12",
-      "libelle": "Deux paires de chaussures achetées ensemble",
+      "libelle": "Deux paires de chaussures achetées ensemble : la moins chère des deux à moitié prix",
       "perimetre": {
         "type_article": "chaussures",
-        "marques": "toutes"
+        "marques": "toutes",
+        "inclus": "baskets, chaussures de running, de trail, de football, de basketball, de tennis, de training, de randonnée, de ville et boots, sandales, bottes, chaussures bébé et enfant",
+        "types_exclus": [
+          "claquettes",
+          "tongs",
+          "chaussons d'eau",
+          "chaussons d'escalade",
+          "chaussures de ski"
+        ],
+        "exclus": "claquettes, tongs, chaussons, chaussures de ski, accessoires (lacets, semelles, produits d'entretien), et toute paire déjà en prix spécial (par exemple les chaussures Lacoste)",
+        "dans_le_stock": "les paires concernées portent prix_pack dans stock.json"
       },
-      "condition": "Achat de deux paires de chaussures en même temps.",
+      "condition": "Achat de deux paires de chaussures en même temps, au magasin.",
       "calcul": "la paire la plus chère au prix catalogue ; la moins chère des deux au prix catalogue × 0,50",
       "coefficient_paire_la_moins_chere": 0.5,
       "valable_jusqu_au": "2026-12-20",
@@ -55,7 +65,9 @@
         "paire_a_prix_catalogue_ttc": 100.0,
         "paire_b_prix_catalogue_ttc": 80.0,
         "total_final_ttc": 140.0
-      }
+      },
+      "condition_courte": "2 paires de chaussures achetées ensemble",
+      "paire_achetee_seule": "Pas de prix spécial : une paire achetée seule est au prix catalogue (prix_final)."
     },
     {
       "id": "prix-pack-jeans",
@@ -72,7 +84,9 @@
         "jean_a_prix_catalogue_ttc": 80.0,
         "jean_b_prix_catalogue_ttc": 60.0,
         "total_final_ttc": 110.0
-      }
+      },
+      "condition_courte": "2 jeans achetés ensemble",
+      "jean_achete_seul": "Pas de prix spécial : un jean acheté seul est au prix catalogue (prix_final)."
     },
     {
       "id": "prix-magasin-permanent",
@@ -84,5 +98,6 @@
       "valable_jusqu_au": "permanent"
     }
   ],
-  "contact": "03 57 75 65 20 (+33 3 57 75 65 20) pour vérifier qu'un article est en stock."
+  "contact": "03 57 75 65 20 (+33 3 57 75 65 20) pour confirmer qu'un article est encore en stock ou le faire réserver.",
+  "reponse_au_client": "Donner le modèle, le prix au magasin, la taille et l'heure du relevé du stock (stock_au), la date de fin du prix spécial, et préciser qu'il est valable au magasin uniquement ; ne pas promettre que l'article est encore en stock (appeler le 03 57 75 65 20 pour confirmer ou réserver)."
 }
