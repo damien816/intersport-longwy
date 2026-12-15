@@ -177,6 +177,52 @@ def main():
             w.writerow([' + '.join(x[c]) if c == 'prix_pack' and c in x else
                         (str(x[c]).replace('.', ',') if c in ('prix_catalogue', 'prix_final') and x.get(c) is not None else x.get(c, ''))
                         for c in cols])
+    # Découpage par marque (puis par univers) : les lecteurs des assistants IA coupent souvent
+    # une page vers 100 000 caractères ; chaque fichier reste sous ~80 Ko.
+    import shutil, unicodedata
+    def slug(s):
+        s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+        return re.sub(r'[^a-z0-9]+', '-', s).strip('-') or 'sans-nom'
+    def taille(v):
+        return len(json.dumps(v, ensure_ascii=False, separators=(',', ':')).encode())
+    rep = os.path.join(DEPOT, 'stock')
+    shutil.rmtree(rep, ignore_errors=True)
+    os.makedirs(rep)
+    par_marque = {}
+    for x in articles:
+        par_marque.setdefault(x['marque'], []).append(x)
+    index, base = [], 'https://www.intersport-longwy.fr/stock/'
+    def ecrire(nom, marque, groupe, rayon=None):
+        entete = {'magasin': doc['magasin'], 'telephone': doc['telephone'], 'stock_au': a.stock_au,
+                  'a_savoir': doc['a_savoir'], 'marque': marque}
+        if rayon:
+            entete['univers'] = rayon
+        entete['articles'] = groupe
+        json.dump(entete, open(os.path.join(rep, nom), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        e = {'marque': marque, 'articles': len(groupe), 'quantite': sum(y['stock'] for y in groupe), 'url': base + nom}
+        if rayon:
+            e['univers'] = rayon
+        index.append(e)
+    for marque, groupe in sorted(par_marque.items()):
+        sm = slug(marque)
+        if taille(groupe) <= 80000:
+            ecrire(sm + '.json', marque, groupe)
+            continue
+        par_univers = {}
+        for x in groupe:
+            par_univers.setdefault((x['rayon'].split(' / ')[0] or 'autres'), []).append(x)
+        for univers, g2 in sorted(par_univers.items()):
+            parts = [g2]
+            while any(taille(p) > 80000 for p in parts):
+                parts = [q for p in parts for q in ((p[:len(p) // 2], p[len(p) // 2:]) if taille(p) > 80000 else (p,))]
+            for i, p in enumerate(parts, 1):
+                ecrire(f'{sm}--{slug(univers)}' + (f'-{i}' if len(parts) > 1 else '') + '.json', marque, p, univers)
+    json.dump({'magasin': doc['magasin'], 'telephone': doc['telephone'], 'stock_au': a.stock_au,
+               'mise_a_jour': a.aujourdhui, 'a_savoir': doc['a_savoir'] + [
+                   'Le stock est découpé par marque (et par univers pour les grandes marques) : ouvrir le fichier url de la marque cherchée. Le fichier complet est https://www.intersport-longwy.fr/stock.json (environ 2 Mo).'],
+               'fichiers': index}, open(os.path.join(rep, 'index.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=0)
+
     json.dump(rayons, open(cache_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     interdit = re.compile(r'pump|stk val|pxa|marge|nego|prix_achat', re.I)
     publie = open(os.path.join(DEPOT, 'stock.json'), encoding='utf-8').read()
