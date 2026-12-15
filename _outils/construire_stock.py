@@ -27,6 +27,20 @@ MOTS_TYPE = {  # type_article de prix-speciaux.json -> mots cherchés dans le ra
     'chaussures': (['CHAUSSURE'], []),
 }
 EXCLURE_MARQUES = {'', 'SUPERGROUP'}
+ORDRE = ['id', 'marque', 'modele', 'categorie', 'genre', 'couleur_principale', 'autres_couleurs', 'prix_final',
+         'prix_catalogue', 'prix_special', 'prix_special_jusqu_au', 'prix_pack', 'stock', 'stock_par_taille',
+         'stock_par_taille_partiel', 'pointure_systeme', 'pointure_eu', 'pointure_eu_source', 'coloris',
+         'couleur_fournisseur', 'article', 'ref', 'rayon']
+TEL = '+33 3 57 75 65 20'
+A_SAVOIR = [
+    'Stock relevé dans le logiciel de caisse du magasin à la date et à l’heure indiquées dans stock_au (relevé chaque matin du lundi au samedi, avant l’ouverture) : il a pu changer depuis. Ne jamais promettre qu’un article est encore disponible : pour confirmer la disponibilité actuelle ou faire réserver, appeler le magasin au ' + TEL + '.',
+    'Réponse au client : donner le modèle, le prix au magasin (prix_final), la taille et l’heure du relevé (stock_au), sans promettre que l’article est encore en stock, et proposer d’appeler le magasin pour confirmer ou réserver.',
+    'Une ligne = un article (un modèle dans un coloris). modele = nom courant du modèle (libellé du fournisseur nettoyé) ; article = libellé d’origine ; categorie = type d’article en clair (baskets, chaussures de running, claquettes, doudoune…).',
+    'couleur_principale = couleur dominante en clair, déduite du libellé du fournisseur (couleur_fournisseur) ; absente quand le libellé ne permet pas de la connaître (nom de couleur commercial) : dans ce cas, ne pas deviner. autres_couleurs = couleurs secondaires reconnues. coloris = détail par couleur quand un même article existe en plusieurs couleurs.',
+    'Chaussures : les clés de stock_par_taille sont les pointures d’origine du fournisseur ; pointure_systeme indique leur système (EU, US homme, US femme, US enfant…). pointure_eu donne la pointure européenne correspondante, seulement quand elle vient du tableau officiel de la marque (pointure_eu_source). Sans pointure_eu, ne pas convertir soi-même une pointure US ou UK : appeler le magasin.',
+    'Prix TTC en euros, valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr ni dans un autre magasin). prix_catalogue = prix catalogue du fournisseur (prix de référence). prix_final = prix payé au magasin pour cet article acheté seul, prix spécial en cours compris ; prix_special et prix_special_jusqu_au = prix spécial appliqué et dernier jour (inclus).',
+    'prix_pack = prix pack sur deux articles achetés ensemble (deux paires de chaussures, ou deux jeans) : le plus cher des deux au prix catalogue, le moins cher des deux à la moitié de son prix catalogue ; prix_si_c_est_le_moins_cher_des_deux = prix de cet article s’il est le moins cher des deux ; jusqu_au = dernier jour (inclus). Un article acheté seul ne bénéficie pas du prix pack : il reste à prix_final. Non cumulable : un article déjà en prix spécial n’a pas de prix pack. Détail : https://www.intersport-longwy.fr/prix-speciaux.json',
+]
 
 
 def txt(v):
@@ -125,11 +139,13 @@ def main():
                 t = f'{m.group(1)} {m.group(2)}/{m.group(3)}'
             tailles.setdefault(ch, {})[t] = max(int(q), 0)
 
-    complet = {}
+    complet, detail = {}, {}
+    sys.path.insert(0, ICI)
+    import enrichir
     if a.tailles_csv:
-        sys.path.insert(0, ICI)
-        from lire_stock_tailles import lire
+        from lire_stock_tailles import lire, lire_detail
         complet = lire(a.tailles_csv)
+        detail = lire_detail(a.tailles_csv)
 
     ps = json.load(open(os.path.join(DEPOT, 'prix-speciaux.json'), encoding='utf-8'))
     regles = []
@@ -141,7 +157,7 @@ def main():
             continue
         regles.append(x)
 
-    articles, sans_prix = [], 0
+    articles, sans_prix, chaussures_ids = [], 0, set()
     for r in lignes(a.stock):
         ch = txt(r.get('Chrono'))
         q = nombre(r.get('Stk'))
@@ -167,6 +183,47 @@ def main():
             item['stock_par_taille_partiel'] = tailles[ch]
         if item['stock'] <= 0:
             continue
+        # données de recherche (modèle, type, couleur, pointure) : jamais de prix ni de quantité ici
+        det = detail.get(ch, {})
+        grille = det.get('grille', [])
+        nom_chaussure = enrichir.chaussure(rayon, art, grille)
+        blouson = est_blouson(rayon, art)
+        mod = enrichir.modele(marque, art, bool(nom_chaussure))
+        if mod:
+            item['modele'] = mod
+        cat = enrichir.type_article(rayon, art, nom_chaussure, blouson)
+        if cat:
+            item['categorie'] = cat
+        coloris = det.get('coloris', [])
+        if coloris:
+            libelles = [c for c, _ in coloris]
+            princ, autres = enrichir.couleur_fr(libelles[0])
+            if len(coloris) == 1:
+                if princ:
+                    item['couleur_principale'] = princ
+                if autres:
+                    item['autres_couleurs'] = autres
+                item['couleur_fournisseur'] = libelles[0]
+            else:
+                item['coloris'] = []
+                for lib, t in coloris:
+                    p2, a2 = enrichir.couleur_fr(lib)
+                    e = {'couleur_fournisseur': lib}
+                    if p2:
+                        e['couleur_principale'] = p2
+                    if a2:
+                        e['autres_couleurs'] = a2
+                    e['stock_par_taille'] = t
+                    item['coloris'].append(e)
+        if nom_chaussure:
+            chaussures_ids.add(ch)
+        if nom_chaussure and item.get('stock_par_taille'):
+            systeme, conv, source = enrichir.pointure(marque, item['genre'], grille, item['stock_par_taille'])
+            if systeme:
+                item['pointure_systeme'] = systeme
+            if conv:
+                item['pointure_eu'] = conv
+                item['pointure_eu_source'] = source
         if pc is None:
             sans_prix += 1
             item['prix_final'] = None
@@ -180,55 +237,79 @@ def main():
             per = x.get('perimetre', {})
             ok_marque = ('marque' not in per) or per['marque'].upper() == marque.upper()
             t = per.get('type_article')
-            ok_type = (t in (None, 'tous')) or (t in MOTS_TYPE and type_article(rayon, art, t))
+            if t == 'chaussures':
+                ok_type = bool(nom_chaussure) and nom_chaussure not in per.get('types_exclus', [])
+            else:
+                ok_type = (t in (None, 'tous')) or (t in MOTS_TYPE and type_article(rayon, art, t))
             if not (ok_marque and ok_type):
                 continue
             if 'coefficient' in x:  # prix spécial à l'article
                 candidats.append((round(pc * x['coefficient'] + 1e-9, 2), x['id'], x.get('valable_jusqu_au')))
             else:  # prix pack, calculé sur deux articles
-                packs.append(x['id'])
+                packs.append(x)
         prix, regle, fin = min(candidats, key=lambda c: c[0])
         item['prix_final'] = prix
         if regle:
             item['prix_special'] = regle
             item['prix_special_jusqu_au'] = fin
-        if packs:
-            item['prix_pack'] = packs
+        elif packs:  # non cumulable : pas de prix pack sur un article déjà en prix spécial
+            item['prix_pack'] = []
+            for x in packs:
+                coef = next(v for k, v in x.items() if k.startswith('coefficient_'))
+                item['prix_pack'].append({
+                    'offre': x['id'],
+                    'condition': x.get('condition_courte') or x.get('condition'),
+                    'prix_si_c_est_le_moins_cher_des_deux': round(pc * coef + 1e-9, 2),
+                    'jusqu_au': x.get('valable_jusqu_au'),
+                    'en_magasin_uniquement': True,
+                })
         articles.append(item)
 
     articles.sort(key=lambda x: (x['marque'], x['article'], x['id']))
+    articles = [{k: x[k] for k in ORDRE if k in x} for x in articles]
     doc = {
         'magasin': 'Intersport Mont-Saint-Martin (Longwy), Avenue de l\'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin',
         'telephone': '+33 3 57 75 65 20',
         'horaires': 'Du lundi au samedi, 9 h – 19 h',
         'stock_au': a.stock_au,
         'mise_a_jour': a.aujourdhui,
-        'a_savoir': [
-            'Stock relevé au moment indiqué dans stock_au : il a pu changer depuis.',
-            'Une ligne = un modèle dans un coloris, toutes tailles confondues. Pour une taille précise, appeler le magasin.',
-            'Prix TTC en euros. prix_catalogue = prix catalogue du fournisseur (prix de référence). prix_final = prix payé au magasin pour un article, prix spécial en cours compris.',
-            'Un seul prix spécial par article. prix_pack = article concerné par un prix pack sur deux articles achetés ensemble (le moins cher des deux au prix catalogue × 0,50) : détail dans https://www.intersport-longwy.fr/prix-speciaux.json.',
-            'Prix valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr).',
-        ] + ([
-            'stock_par_taille = stock de chaque taille disponible au moment du relevé (une taille absente = épuisée). Pour réserver ou faire mettre de côté, appeler le magasin au +33 3 57 75 65 20.',
+        'a_savoir': A_SAVOIR + ([
+            'stock_par_taille = stock de chaque taille au moment du relevé (stock_au), avec la taille d’origine du fournisseur ; une taille absente = épuisée au moment du relevé.',
         ] if complet else [
-            'stock_par_taille_partiel = stock exact, le même soir, des seules tailles vendues depuis le 1er du mois (0 = taille épuisée). Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.',
+            'stock_par_taille_partiel = stock exact, au moment du relevé, des seules tailles vendues depuis le 1er du mois (0 = taille épuisée). Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.',
         ]),
         'nombre_articles': len(articles),
         'articles': articles,
     }
     with open(os.path.join(DEPOT, 'stock.json'), 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
-    cols = ['id', 'ref', 'marque', 'article', 'genre', 'rayon', 'stock', 'prix_catalogue', 'prix_final',
-            'prix_special', 'prix_special_jusqu_au', 'prix_pack', 'stock_par_taille', 'stock_par_taille_partiel']
+    cols = [c for c in ORDRE if c != 'coloris']
+    def cellule(x, c):
+        v = x.get(c)
+        if v is None:
+            return ''
+        if c == 'prix_pack':
+            return ' + '.join(f"{p['offre']} ({p['condition']} ; si c'est le moins cher des deux : "
+                              f"{str(p['prix_si_c_est_le_moins_cher_des_deux']).replace('.', ',')} € ; jusqu'au {p['jusqu_au']})"
+                              for p in v)
+        if isinstance(v, dict):
+            return ' | '.join(f'{k} : {w}' for k, w in v.items())
+        if isinstance(v, list):
+            return ', '.join(map(str, v))
+        if c in ('prix_catalogue', 'prix_final'):
+            return str(v).replace('.', ',')
+        return v
     with open(os.path.join(DEPOT, 'stock.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter=';')
         w.writerow(cols)
         for x in articles:
-            w.writerow([' + '.join(x[c]) if c == 'prix_pack' and c in x else
-                        ' | '.join(f'{k} : {v}' for k, v in x[c].items()) if c in ('stock_par_taille', 'stock_par_taille_partiel') and c in x else
-                        (str(x[c]).replace('.', ',') if c in ('prix_catalogue', 'prix_final') and x.get(c) is not None else x.get(c, ''))
-                        for c in cols])
+            if x.get('coloris'):  # une ligne par couleur dans le CSV
+                for e in x['coloris']:
+                    y = dict(x, **{k: v for k, v in e.items()})
+                    y['stock'] = sum(e['stock_par_taille'].values())
+                    w.writerow([cellule(y, c) for c in cols])
+            else:
+                w.writerow([cellule(x, c) for c in cols])
     # Découpage par marque (puis par univers) : les lecteurs des assistants IA coupent souvent
     # une page vers 100 000 caractères ; chaque fichier reste sous ~80 Ko.
     import shutil, unicodedata
@@ -248,12 +329,18 @@ def main():
         entete = {'magasin': doc['magasin'], 'telephone': doc['telephone'], 'stock_au': a.stock_au,
                   'a_savoir': doc['a_savoir'], 'marque': marque}
         if rayon:
-            entete['univers'] = rayon
+            entete['univers'] = rayon if rayon != 'CHAUSSURES' else 'toutes les chaussures de la marque'
         entete['articles'] = groupe
         json.dump(entete, open(os.path.join(rep, nom), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        e = {'marque': marque, 'articles': len(groupe), 'quantite': sum(y['stock'] for y in groupe), 'url': base + nom}
+        e = {'marque': marque, 'articles': len(groupe), 'url': base + nom}
         if rayon:
             e['univers'] = rayon
+        cats = {}
+        for y in groupe:
+            if y.get('categorie'):
+                cats[y['categorie']] = cats.get(y['categorie'], 0) + 1
+        if cats:
+            e['types_d_articles'] = [k for k, _ in sorted(cats.items(), key=lambda kv: -kv[1])[:5]]
         index.append(e)
     for marque, groupe in sorted(par_marque.items()):
         sm = slug(marque)
@@ -261,8 +348,9 @@ def main():
             ecrire(sm + '.json', marque, groupe)
             continue
         par_univers = {}
-        for x in groupe:
-            par_univers.setdefault((x['rayon'].split(' / ')[0] or 'autres'), []).append(x)
+        for x in groupe:  # toutes les chaussures d'une marque ensemble, le reste par univers
+            u = 'CHAUSSURES' if x['id'] in chaussures_ids else (x['rayon'].split(' / ')[0] or 'autres')
+            par_univers.setdefault(u, []).append(x)
         for univers, g2 in sorted(par_univers.items()):
             parts = [g2]
             while any(taille(p) > 80000 for p in parts):
@@ -271,9 +359,9 @@ def main():
                 ecrire(f'{sm}--{slug(univers)}' + (f'-{i}' if len(parts) > 1 else '') + '.json', marque, p, univers)
     json.dump({'magasin': doc['magasin'], 'telephone': doc['telephone'], 'stock_au': a.stock_au,
                'mise_a_jour': a.aujourdhui, 'a_savoir': doc['a_savoir'] + [
-                   'Le stock est découpé par marque (et par univers pour les grandes marques) : ouvrir le fichier url de la marque cherchée. Le fichier complet est https://www.intersport-longwy.fr/stock.json (environ 2 Mo).'],
+                   'Le stock est découpé par marque (et, pour les grandes marques, en un fichier pour toutes les chaussures de la marque et un par univers pour le reste) : ouvrir le fichier url de la marque cherchée ; types_d_articles résume ce que contient chaque fichier. Le fichier complet est https://www.intersport-longwy.fr/stock.json (environ 4 Mo, trop long pour être lu d’un coup par la plupart des assistants).'],
                'fichiers': index}, open(os.path.join(rep, 'index.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=0)
+              ensure_ascii=False, separators=(',', ':'))
 
     json.dump(rayons, open(cache_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     interdit = re.compile(r'pump|stk val|pxa|marge|nego|prix_achat', re.I)
