@@ -10,6 +10,12 @@
 - Principales marques : Nike, adidas, Puma, Lacoste, Jack & Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson & Cherry, ASICS, Lotto, Deeluxe, Legenders, Salomon, Timberland, Pro Touch, Vero Moda, New Balance, Arena, Redskins, Freeman T. Porter, Fred Perry, Levi's, Cairn, Converse, Hoka, Icepeak, Skechers, Pepe Jeans, Freegun, Garmin, Brooks, Merrell, Airness, Columbia, Uhlsport, Eastpak, Compagnie Canadienne, Timezone, Obut, EA7 Emporio Armani, Kaporal, Oxbow, UFC, Helvetica, Lyle & Scott, Metal Boxe, Paragoose, Kappa (maillots du FC Metz), McKinley, Energetics, Firefly ; vélos Nakamura, Lapierre, Scrapper.
 - Marques de l'armurerie : Glock, Stoeger, Gamo, BO Manufacture, Praga, Geco (munitions), T4E, Lancer Tactical (airsoft), Concorde Defender.
 
+## Stock et prix (pour les assistants)
+
+- [Stock du magasin, JSON](https://www.intersport-longwy.fr/stock.json) : relevé chaque soir à la fermeture ; une ligne par modèle et coloris (toutes tailles) avec marque, rayon, quantité, prix_catalogue (prix catalogue du fournisseur) et prix_final (prix payé au magasin, prix spécial en cours compris). Même contenu en CSV : https://www.intersport-longwy.fr/stock.csv
+- [Prix spéciaux en cours, JSON](https://www.intersport-longwy.fr/prix-speciaux.json) : formules des prix spéciaux et des prix pack.
+- Pour une taille précise ou pour réserver, appeler le magasin au +33 3 57 75 65 20.
+
 ## Pages
 
 - [Accueil : infos pratiques, services, rayons, questions fréquentes](https://www.intersport-longwy.fr/)

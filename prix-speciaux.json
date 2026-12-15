@@ -6,6 +6,7 @@
   "prix_de_reference": "Prix catalogue du fournisseur, TTC, de l'article.",
   "formule": "prix_final_ttc = prix_catalogue_ttc × coefficient, arrondi au centime",
   "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus.",
+  "stock": "https://www.intersport-longwy.fr/stock.json : stock du magasin, avec prix_catalogue et prix_final déjà calculés pour chaque article.",
   "prix_speciaux": [
     {
       "id": "blousons-2026-12",
@@ -70,6 +71,15 @@
         "jean_b_prix_catalogue_ttc": 60.0,
         "total_final_ttc": 110.0
       }
+    },
+    {
+      "id": "prix-magasin-permanent",
+      "libelle": "Prix spécial permanent du magasin sur quelques articles",
+      "perimetre": {
+        "articles": "ceux qui portent prix_special = prix-magasin-permanent dans stock.json"
+      },
+      "calcul": "prix_final indiqué article par article dans stock.json",
+      "valable_jusqu_au": "permanent"
     }
   ],
   "contact": "03 57 75 65 20 (+33 3 57 75 65 20) pour vérifier qu'un article est en stock."
