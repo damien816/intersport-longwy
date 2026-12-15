@@ -46,15 +46,11 @@
       "perimetre": {
         "type_article": "chaussures",
         "marques": "toutes",
-        "inclus": "baskets, chaussures de running, de trail, de football, de basketball, de tennis, de training, de randonnée, de ville et boots, sandales, bottes, chaussures bébé et enfant",
+        "inclus": "baskets, chaussures de running, de trail, de football, de basketball, de tennis, de training, de randonnée, de ville et boots, sandales, bottes, claquettes, tongs, chaussons (eau, escalade), chaussures bébé et enfant",
         "types_exclus": [
-          "claquettes",
-          "tongs",
-          "chaussons d'eau",
-          "chaussons d'escalade",
           "chaussures de ski"
         ],
-        "exclus": "claquettes, tongs, chaussons, chaussures de ski, accessoires (lacets, semelles, produits d'entretien), et toute paire déjà en prix spécial (par exemple les chaussures Lacoste)",
+        "exclus": "chaussures de ski, accessoires (lacets, semelles, produits d'entretien), et toute paire déjà en prix spécial (par exemple les chaussures Lacoste)",
         "dans_le_stock": "les paires concernées portent prix_pack dans stock.json"
       },
       "condition": "Achat de deux paires de chaussures en même temps, au magasin.",
