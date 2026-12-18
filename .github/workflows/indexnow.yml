@@ -1,0 +1,181 @@
+# Signale à Bing (IndexNow) les fichiers du site modifiés par chaque publication,
+# notamment le stock du magasin publié chaque matin par la tâche de 7 h 52.
+# Demande de Damien GRZELAK du 18/12/2026.
+#
+# Fonctionnement : à chaque push sur main qui touche une page ou un fichier publié,
+# on attend que GitHub Pages ait mis le site à jour, puis on envoie à Bing la liste
+# des adresses modifiées (ajoutées, changées ou supprimées). Bing partage le
+# signalement avec les autres moteurs IndexNow (Yandex, Seznam, Naver...).
+# Lancement à la main possible (onglet Actions > IndexNow > Run workflow) :
+# il signale alors toutes les adresses publiées.
+
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'stock.json'
+      - 'stock.csv'
+      - 'stock/**'
+      - 'prix-speciaux.json'
+      - 'index.html'
+      - 'llms.txt'
+      - 'mentions-legales.html'
+      - 'sitemap.xml'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+env:
+  SITE_HOST: www.intersport-longwy.fr
+  INDEXNOW_KEY: e7a9ff2aaf123df13b30e339549061df
+  INDEXNOW_ENDPOINT: https://www.bing.com/indexnow
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupère le site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Liste des adresses à signaler
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          FULL=0
+          if [ "$EVENT_NAME" != "push" ] || [ -z "${BEFORE_SHA:-}" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            FULL=1
+          elif git fetch -q --depth=1 origin "$BEFORE_SHA"; then
+            git -c core.quotePath=false diff --name-only --no-renames "$BEFORE_SHA" HEAD > changed.txt
+            # Un changement de ce fichier (première installation) : on signale tout.
+            if grep -qx '.github/workflows/indexnow.yml' changed.txt; then FULL=1; fi
+          else
+            FULL=1
+          fi
+          if [ "$FULL" = 1 ]; then
+            git -c core.quotePath=false ls-files > changed.txt
+            echo "Signalement complet de toutes les adresses publiées."
+          fi
+          python3 - <<'PY'
+          import json, os, re
+          from urllib.parse import quote
+          host = os.environ["SITE_HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+          base = f"https://{host}"
+          urls = []
+          for line in open("changed.txt", encoding="utf-8"):
+              p = line.strip()
+              if not p:
+                  continue
+              parts = p.split("/")
+              # Non publiés par GitHub Pages ou sans intérêt pour les moteurs.
+              if any(s.startswith((".", "_")) for s in parts):
+                  continue
+              if p in ("README.md", "CNAME", "robots.txt") or p.endswith((".py", ".md")):
+                  continue
+              if re.fullmatch(r"[0-9a-f]{32}\.txt", p):
+                  continue
+              if p.endswith("index.html"):
+                  p = p[: -len("index.html")]
+              url = base + "/" + quote(p, safe="/-._~")
+              if url not in urls:
+                  urls.append(url)
+          urls = urls[:10000]
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"{base}/{key}.txt",
+              "urlList": urls,
+          }
+          with open("payload.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False)
+          print(f"{len(urls)} adresse(s) à signaler")
+          for u in urls[:20]:
+              print("  " + u)
+          if len(urls) > 20:
+              print(f"  ... et {len(urls) - 20} autre(s)")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"URL_COUNT={len(urls)}\n")
+          PY
+
+      - name: Attend la mise en ligne par GitHub Pages
+        if: env.URL_COUNT != '0'
+        run: |
+          set -euo pipefail
+          # Fichier témoin : stock/index.json s'il a changé, sinon le premier fichier modifié encore présent.
+          CHECK=""
+          if grep -qx 'stock/index.json' changed.txt && [ -f stock/index.json ]; then
+            CHECK="stock/index.json"
+          else
+            while read -r p; do
+              case "$p" in .*|_*|*/.*|*/_*|README.md|CNAME|*.py|*.md) continue ;; esac
+              if [ -f "$p" ]; then CHECK="$p"; break; fi
+            done < changed.txt
+          fi
+          if [ -z "$CHECK" ]; then
+            echo "Aucun fichier témoin : envoi sans attendre."
+            exit 0
+          fi
+          URL_PATH="$CHECK"
+          case "$URL_PATH" in index.html) URL_PATH="" ;; */index.html) URL_PATH="${URL_PATH%index.html}" ;; esac
+          WANT=$(sha256sum "$CHECK" | cut -d' ' -f1)
+          for i in $(seq 1 30); do
+            GOT=$(curl -fsSL --max-time 30 "https://${SITE_HOST}/${URL_PATH}?v=${GITHUB_SHA}-${i}" | sha256sum | cut -d' ' -f1 || true)
+            if [ "$GOT" = "$WANT" ]; then
+              echo "Site à jour ($CHECK) après $((i * 20 - 20)) s."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::warning::Le site ne montre pas encore la nouvelle version de $CHECK après 10 minutes ; signalement envoyé quand même."
+
+      - name: Vérifie la clé IndexNow publiée
+        if: env.URL_COUNT != '0'
+        run: |
+          set -euo pipefail
+          GOT=$(curl -fsSL --max-time 30 "https://${SITE_HOST}/${INDEXNOW_KEY}.txt?v=${GITHUB_SHA}" | tr -d '[:space:]')
+          if [ "$GOT" != "$INDEXNOW_KEY" ]; then
+            echo "::error::Le fichier de clé https://${SITE_HOST}/${INDEXNOW_KEY}.txt est absent ou ne contient pas la clé."
+            exit 1
+          fi
+
+      - name: Signale les adresses à Bing (IndexNow)
+        if: env.URL_COUNT != '0'
+        run: |
+          set -euo pipefail
+          send() {
+            curl -sS --max-time 60 -o response.txt -w '%{http_code}' -X POST "$INDEXNOW_ENDPOINT" \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary @payload.json || true
+          }
+          CODE=$(send)
+          if [ "$CODE" = 429 ] || [ "${CODE:0:1}" = 5 ] || [ "$CODE" = 000 ]; then
+            echo "Réponse $CODE, nouvel essai dans 2 minutes."
+            sleep 120
+            CODE=$(send)
+          fi
+          {
+            echo "### IndexNow"
+            echo ""
+            echo "- Adresses signalées : ${URL_COUNT}"
+            echo "- Réponse de Bing : HTTP ${CODE}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          case "$CODE" in
+            200|202)
+              echo "Signalement accepté par Bing (HTTP $CODE) : ${URL_COUNT} adresse(s)." ;;
+            *)
+              echo "::error::Signalement refusé par Bing (HTTP $CODE)."
+              cat response.txt || true
+              exit 1 ;;
+          esac
