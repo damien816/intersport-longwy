@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.intersport-longwy.fr/sitemap.xml
+Sitemap: https://www.intersport-longwy.fr/stock/sitemap.xml

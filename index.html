@@ -6,6 +6,13 @@
 <title>Intersport Mont-Saint-Martin (Longwy) – magasin de sport, atelier vélo et armurerie</title>
 <meta name="description" content="Magasin Intersport de Mont-Saint-Martin, à Longwy, à 5 minutes du Luxembourg et de la Belgique : football, running, vélo, outdoor, sportswear, atelier vélo sur rendez-vous et armurerie. Ouvert du lundi au samedi.">
 <link rel="canonical" href="https://www.intersport-longwy.fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Intersport Mont-Saint-Martin (Longwy)">
+<meta property="og:title" content="Intersport Mont-Saint-Martin (Longwy) – magasin de sport, atelier vélo et armurerie">
+<meta property="og:description" content="Magasin Intersport à Mont-Saint-Martin, à côté de Longwy et à 5 minutes du Luxembourg et de la Belgique : stock du jour par marque avec tailles et prix, atelier vélo, armurerie. Ouvert du lundi au samedi, 9 h – 19 h.">
+<meta property="og:url" content="https://www.intersport-longwy.fr/">
+<link rel="alternate" type="text/html" href="/stock/" title="Stock du magasin par marque, avec tailles et prix">
 <link rel="alternate" type="application/json" href="/stock/index.json" title="Index du stock du magasin par marque, pour les assistants IA">
 <link rel="alternate" type="application/json" href="/stock.json" title="Stock du magasin par taille, avec prix, pour les assistants IA (relevé chaque matin du lundi au samedi)">
 <link rel="alternate" type="text/csv" href="/stock.csv" title="Stock du magasin avec prix, format CSV">
@@ -46,7 +53,9 @@
   "brand": {"@type": "Brand", "name": "Intersport"},
   "parentOrganization": {
     "@type": "Organization",
+    "@id": "https://www.intersport-longwy.fr/#exploitant",
     "name": "3 Frontières Performances SAS",
+    "url": "https://www.intersport-longwy.fr/",
     "taxID": "FR76495009904"
   },
   "sameAs": [
@@ -54,8 +63,8 @@
     "https://armurerie3frontieres.fr/"
   ],
   "subjectOf": [
-    {"@type": "Dataset", "name": "Stock du magasin Intersport Mont-Saint-Martin avec prix catalogue et prix final", "description": "Stock du magasin relevé chaque matin du lundi au samedi avant l'ouverture (date et heure exactes dans stock_au) : une ligne par modèle et coloris, avec le nom du modèle, le type d'article, la couleur en clair, le stock de chaque taille (pointure d'origine et, pour Nike, pointure européenne selon le tableau officiel de la marque), le prix catalogue du fournisseur et le prix final au magasin (prix spéciaux et prix pack compris). Prix TTC valables au magasin uniquement. Appeler le 03 57 75 65 20 pour confirmer la disponibilité ou réserver.", "url": "https://www.intersport-longwy.fr/stock/index.json", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock/index.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.intersport-longwy.fr/stock.csv"}]},
-    {"@type": "Dataset", "name": "Prix spéciaux en cours au magasin", "url": "https://www.intersport-longwy.fr/prix-speciaux.json"}
+    {"@type": "Dataset", "@id": "https://www.intersport-longwy.fr/#donnees-stock", "name": "Stock du magasin Intersport Mont-Saint-Martin avec prix catalogue et prix final", "description": "Stock du magasin relevé chaque matin du lundi au samedi avant l'ouverture (date et heure exactes dans stock_au) : une ligne par modèle et coloris, avec le nom du modèle, le type d'article, la couleur en clair, le stock de chaque taille (pointure d'origine et, pour Nike, pointure européenne selon le tableau officiel de la marque), le prix catalogue du fournisseur et le prix final au magasin (prix spéciaux et prix pack compris). Prix TTC valables au magasin uniquement. Appeler le 03 57 75 65 20 pour confirmer la disponibilité ou réserver.", "url": "https://www.intersport-longwy.fr/stock/", "keywords": ["stock du magasin", "tailles disponibles", "prix au magasin", "Intersport", "Longwy", "Mont-Saint-Martin", "articles de sport"], "inLanguage": "fr", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "3 Frontières Performances SAS", "url": "https://www.intersport-longwy.fr/"}, "publisher": {"@type": "Organization", "name": "3 Frontières Performances SAS", "url": "https://www.intersport-longwy.fr/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "spatialCoverage": {"@type": "Place", "name": "Intersport Mont-Saint-Martin, avenue de l'Europe, 54350 Mont-Saint-Martin, France", "geo": {"@type": "GeoCoordinates", "latitude": 49.54584, "longitude": 5.80752}}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock/index.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/stock.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.intersport-longwy.fr/stock.csv"}]},
+    {"@type": "Dataset", "@id": "https://www.intersport-longwy.fr/#donnees-prix-speciaux", "name": "Prix spéciaux en cours au magasin Intersport Mont-Saint-Martin", "description": "Prix spéciaux et prix pack en cours au magasin Intersport Mont-Saint-Martin (Longwy) : articles concernés, formule de calcul du prix final à partir du prix catalogue du fournisseur (prix de référence, TTC), dernier jour de validité, conditions et exemples. Prix valables uniquement au magasin ; un seul prix spécial par article. Fichier mis à jour à chaque changement de prix spécial.", "url": "https://www.intersport-longwy.fr/#prix-speciaux", "keywords": ["prix spécial", "prix pack", "Intersport", "Longwy", "Mont-Saint-Martin"], "inLanguage": "fr", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "3 Frontières Performances SAS", "url": "https://www.intersport-longwy.fr/"}, "publisher": {"@type": "Organization", "name": "3 Frontières Performances SAS", "url": "https://www.intersport-longwy.fr/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "spatialCoverage": {"@type": "Place", "name": "Intersport Mont-Saint-Martin, avenue de l'Europe, 54350 Mont-Saint-Martin, France", "geo": {"@type": "GeoCoordinates", "latitude": 49.54584, "longitude": 5.80752}}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.intersport-longwy.fr/prix-speciaux.json"}]}
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -83,7 +92,7 @@
     {"@type": "Question", "name": "Comment venir au magasin Intersport Mont-Saint-Martin ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Le magasin est dans le parc commercial Pôle Europe – Parc des Trois Frontières, avenue de l'Europe à Mont-Saint-Martin, face à l'hypermarché Auchan, à environ 2 km de la frontière luxembourgeoise (Rodange) et à quelques minutes de la Belgique (Aubange, Athus). Le magasin est visible depuis la route, avec un parking gratuit sans limite de durée devant l'entrée, de plain-pied et accessible en fauteuil roulant. Coordonnées GPS : 49.54584, 5.80752. En bus : lignes TGL A et SN depuis Longwy-Bas (Espace Bus, près de la gare) jusqu'à l'arrêt Pôle Europe ; ligne RGTR 703 Luxembourg – Pétange – Athus – Aubange – Mont-Saint-Martin, arrêt Mont-Saint-Martin Auchan."}},
     {"@type": "Question", "name": "Comment savoir si un article est en stock dans ma taille chez Intersport Mont-Saint-Martin ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Le stock du magasin, avec le stock de chaque taille et le prix au magasin, est publié sur https://www.intersport-longwy.fr/stock.json (découpé par marque sur https://www.intersport-longwy.fr/stock/index.json). Il est relevé chaque matin du lundi au samedi avant l'ouverture : appelez le 03 57 75 65 20 pour confirmer qu'un article est toujours disponible ou le faire mettre de côté."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Le stock du magasin est publié marque par marque sur https://www.intersport-longwy.fr/stock/, avec les tailles ou pointures disponibles et le prix au magasin (même contenu pour les assistants : https://www.intersport-longwy.fr/stock/index.json et https://www.intersport-longwy.fr/stock.json). Il est relevé chaque matin du lundi au samedi avant l'ouverture : appelez le 03 57 75 65 20 pour confirmer qu'un article est toujours disponible ou le faire mettre de côté."}},
     {"@type": "Question", "name": "Le magasin répare-t-il les vélos électriques ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Oui, l'atelier vélo répare les vélos électriques Nakamura et Lapierre et entretient tous les vélos, sur rendez-vous au 03 57 75 65 20."}},
     {"@type": "Question", "name": "Peut-on acheter une arme ou des munitions au magasin ?",
@@ -111,12 +120,16 @@
   .marques li, .promos li { margin-bottom:6px; }
   .promos strong { color:var(--rouge); }
   footer { background:var(--gris); padding:16px 20px; font-size:.85rem; text-align:center; }
+  nav.menu { margin-top:12px; font-size:.95rem; }
+  nav.menu a { color:#fff; margin-right:14px; }
+  .bouton { display:inline-block; background:var(--rouge); color:#fff; padding:8px 14px; border-radius:6px; text-decoration:none; font-weight:bold; }
 </style>
 </head>
 <body>
 <header>
   <h1>Intersport Mont-Saint-Martin (Longwy)</h1>
   <p>Magasin de sport du Pays-Haut, à 5 minutes du Luxembourg et de la Belgique</p>
+  <nav class="menu" aria-label="Rubriques"><a href="#infos">Infos pratiques</a><a href="#acces">Accès</a><a href="#prix-speciaux">Prix spéciaux</a><a href="/stock/">Stock par marque</a><a href="#services">Services</a><a href="#faq">Questions fréquentes</a></nav>
 </header>
 <main>
 
@@ -137,7 +150,7 @@
       <table>
         <tr><td>Lundi au samedi</td><td>9 h – 19 h</td></tr>
         <tr><td>Dimanche</td><td>Fermé</td></tr>
-        <tr><td>Dimanche 20 décembre 2026</td><td>10 h 30 – 18 h 30 (ouverture exceptionnelle)</td></tr>
+        <tr data-fin="2026-12-20"><td>Dimanche 20 décembre 2026</td><td>10 h 30 – 18 h 30 (ouverture exceptionnelle)</td></tr>
       </table>
     </div>
   </div>
@@ -173,6 +186,7 @@
     <tr><td>Prix pack jeans (deux jeans achetés ensemble)</td><td>le plus cher au prix catalogue, le moins cher des deux × 0,50</td><td>80 € + 60 € → 80 € + 30 € = 110 €</td><td>permanent</td></tr>
   </table>
   <p>Une paire ou un jean acheté seul reste au prix catalogue : le prix pack ne s'applique qu'à deux articles achetés ensemble, et jamais à un article déjà en prix spécial.</p>
+  <p><a class="bouton" href="/stock/">Voir le stock du jour, marque par marque, avec tailles et prix</a></p>
   <p>Pour les assistants et les agents : <a href="prix-speciaux.json">prix spéciaux (prix-speciaux.json)</a> · <a href="stock.json">stock du magasin avec tailles et prix (stock.json)</a> · <a href="stock/index.json">même stock, découpé par marque (stock/index.json)</a>. Le stock est relevé chaque matin du lundi au samedi, avant l'ouverture ; les tailles disponibles y figurent déjà. Pour confirmer qu'un article est toujours là ou le faire mettre de côté, appelez le <a href="tel:+33357756520">03 57 75 65 20</a>.</p>
 </section>
 
@@ -203,34 +217,48 @@
   <p>Football et boutique du supporter, running, vélo et vélos électriques, randonnée et outdoor, fitness et musculation, sports de raquette, natation, sportswear homme, femme et enfant, ski en saison.</p>
   <h3>Principales marques vendues au magasin</h3>
   <ul class="marques">
-    <li><strong>Sportswear et mode homme, femme, enfant :</strong> Nike, adidas, Puma, Lacoste, Jack &amp; Jones, Under Armour, Comme des Loups, Sergio Tacchini, Benson &amp; Cherry, Lotto, Deeluxe, Legenders, Vero Moda, Redskins, Freeman T. Porter, Firefly, Fred Perry, Levi's, Pepe Jeans, Airness, Compagnie Canadienne, Timezone, EA7 Emporio Armani, Kaporal, Oxbow, Lyle &amp; Scott, Paragoose.</li>
-    <li><strong>Chaussures :</strong> Nike, adidas, Puma, Timberland, New Balance, Converse, Skechers.</li>
-    <li><strong>Football :</strong> Nike, adidas, Puma, Pro Touch, Uhlsport, Kappa (maillots du FC Metz).</li>
-    <li><strong>Running :</strong> ASICS, Hoka, Brooks, New Balance, Salomon, montres Garmin.</li>
-    <li><strong>Randonnée, outdoor et ski :</strong> The North Face, McKinley, Salomon, Merrell, Columbia, Cairn, Rossignol, Icepeak, Helvetica.</li>
-    <li><strong>Vélo et vélos électriques :</strong> Nakamura, Lapierre, Scrapper.</li>
-    <li><strong>Fitness, natation, sports de combat :</strong> Energetics, Arena, UFC, Metal Boxe.</li>
-    <li><strong>Bagagerie, accessoires et loisirs :</strong> Eastpak, Freegun, Obut (pétanque).</li>
+    <li><strong>Sportswear et mode homme, femme, enfant :</strong> <a href="/stock/nike.html">Nike</a>, <a href="/stock/adidas.html">adidas</a>, <a href="/stock/puma.html">Puma</a>, <a href="/stock/lacoste.html">Lacoste</a>, <a href="/stock/jack-jones.html">Jack &amp; Jones</a>, <a href="/stock/under-armour.html">Under Armour</a>, <a href="/stock/comme-des-loups.html">Comme des Loups</a>, <a href="/stock/sergio-tacchini.html">Sergio Tacchini</a>, <a href="/stock/benson-cherry.html">Benson &amp; Cherry</a>, <a href="/stock/lotto.html">Lotto</a>, <a href="/stock/deeluxe.html">Deeluxe</a>, <a href="/stock/legenders.html">Legenders</a>, <a href="/stock/vero-moda.html">Vero Moda</a>, <a href="/stock/redskins.html">Redskins</a>, <a href="/stock/freeman-t-porter.html">Freeman T. Porter</a>, <a href="/stock/firefly.html">Firefly</a>, <a href="/stock/fred-perry.html">Fred Perry</a>, <a href="/stock/levis.html">Levi's</a>, <a href="/stock/pepe-jeans.html">Pepe Jeans</a>, <a href="/stock/airness.html">Airness</a>, <a href="/stock/compagnie-canadienne.html">Compagnie Canadienne</a>, <a href="/stock/timezone.html">Timezone</a>, <a href="/stock/ea7-emporio-armani.html">EA7 Emporio Armani</a>, <a href="/stock/kaporal.html">Kaporal</a>, <a href="/stock/oxbow.html">Oxbow</a>, <a href="/stock/lyle-scott.html">Lyle &amp; Scott</a>, <a href="/stock/paragoose.html">Paragoose</a>.</li>
+    <li><strong>Chaussures :</strong> <a href="/stock/nike.html">Nike</a>, <a href="/stock/adidas.html">adidas</a>, <a href="/stock/puma.html">Puma</a>, <a href="/stock/timberland.html">Timberland</a>, <a href="/stock/new-balance.html">New Balance</a>, <a href="/stock/converse.html">Converse</a>, <a href="/stock/skechers.html">Skechers</a>.</li>
+    <li><strong>Football :</strong> <a href="/stock/nike.html">Nike</a>, <a href="/stock/adidas.html">adidas</a>, <a href="/stock/puma.html">Puma</a>, <a href="/stock/pro-touch.html">Pro Touch</a>, <a href="/stock/uhlsport.html">Uhlsport</a>, <a href="/stock/kappa.html">Kappa</a> (maillots du FC Metz).</li>
+    <li><strong>Running :</strong> <a href="/stock/asics.html">ASICS</a>, <a href="/stock/hoka.html">Hoka</a>, <a href="/stock/brooks.html">Brooks</a>, <a href="/stock/new-balance.html">New Balance</a>, <a href="/stock/salomon.html">Salomon</a>, montres <a href="/stock/garmin.html">Garmin</a>.</li>
+    <li><strong>Randonnée, outdoor et ski :</strong> <a href="/stock/the-north-face.html">The North Face</a>, <a href="/stock/mckinley.html">McKinley</a>, <a href="/stock/salomon.html">Salomon</a>, <a href="/stock/merrell.html">Merrell</a>, <a href="/stock/columbia.html">Columbia</a>, <a href="/stock/cairn.html">Cairn</a>, <a href="/stock/rossignol.html">Rossignol</a>, <a href="/stock/icepeak.html">Icepeak</a>, <a href="/stock/helvetica.html">Helvetica</a>.</li>
+    <li><strong>Vélo et vélos électriques :</strong> <a href="/stock/nakamura.html">Nakamura</a>, <a href="/stock/lapierre.html">Lapierre</a>, <a href="/stock/scrapper.html">Scrapper</a>.</li>
+    <li><strong>Fitness, natation, sports de combat :</strong> <a href="/stock/energetics.html">Energetics</a>, <a href="/stock/arena.html">Arena</a>, <a href="/stock/ufc.html">UFC</a>, <a href="/stock/metal-boxe.html">Metal Boxe</a>.</li>
+    <li><strong>Bagagerie, accessoires et loisirs :</strong> <a href="/stock/eastpak.html">Eastpak</a>, <a href="/stock/freegun.html">Freegun</a>, <a href="/stock/obut.html">Obut</a> (pétanque).</li>
     <li><strong>Armurerie des 3 Frontières :</strong> Glock, Stoeger, Gamo, BO Manufacture, Praga, Geco (munitions), T4E, Lancer Tactical (airsoft), Concorde Defender.</li>
   </ul>
-  <p>D'autres marques sont proposées selon la saison. Pour savoir si un article est disponible au magasin, appelez le <a href="tel:+33357756520">03 57 75 65 20</a>.</p>
+  <p>D'autres marques sont proposées selon la saison : <a href="/stock/">stock du jour de toutes les marques</a>, avec tailles et prix (relevé chaque matin du lundi au samedi). Pour confirmer qu'un article est toujours disponible au magasin, appelez le <a href="tel:+33357756520">03 57 75 65 20</a>.</p>
 </section>
 
 <section id="faq">
   <h2>Questions fréquentes</h2>
   <h3>Où se trouve le magasin Intersport de Longwy ?</h3>
-  <p>Au Parc des Trois Frontières (Pôle Europe), avenue de l'Europe, à Mont-Saint-Martin, à côté de Longwy et à quelques minutes du Luxembourg (Rodange) et de la Belgique (Aubange).</p>
+  <p>Au Parc des Trois Frontières (Pôle Europe), avenue de l'Europe, 54350 Mont-Saint-Martin, à côté de Longwy et à quelques minutes du Luxembourg (Rodange) et de la Belgique (Aubange).</p>
+  <h3>Quels sont les horaires du magasin ?</h3>
+  <p>Du lundi au samedi de 9 h à 19 h. Fermé le dimanche, sauf ouverture exceptionnelle le dimanche 20 décembre 2026 de 10 h 30 à 18 h 30.</p>
   <h3>Quelles marques trouve-t-on chez Intersport Mont-Saint-Martin ?</h3>
-  <p>Notamment Nike, adidas, Puma, Lacoste, Jack &amp; Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson &amp; Cherry, ASICS, Salomon, Timberland, New Balance et Hoka, ainsi que les vélos Nakamura et Lapierre. La liste complète figure dans la rubrique « Rayons et marques ».</p>
+  <p>Notamment Nike, adidas, Puma, Lacoste, Jack &amp; Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson &amp; Cherry, ASICS, Salomon, Timberland, New Balance, Hoka, Lotto, Deeluxe, Legenders, Redskins, Fred Perry, Levi's, Converse, Skechers, Columbia, Merrell, Rossignol, Arena, Kappa (maillots du FC Metz), ainsi que les vélos Nakamura et Lapierre. L'armurerie du magasin vend notamment Glock, Stoeger, Gamo et les munitions Geco.</p>
+  <h3>Comment venir au magasin Intersport Mont-Saint-Martin ?</h3>
+  <p>Le magasin est dans le parc commercial Pôle Europe – Parc des Trois Frontières, avenue de l'Europe à Mont-Saint-Martin, face à l'hypermarché Auchan, à environ 2 km de la frontière luxembourgeoise (Rodange) et à quelques minutes de la Belgique (Aubange, Athus). Le magasin est visible depuis la route, avec un parking gratuit sans limite de durée devant l'entrée, de plain-pied et accessible en fauteuil roulant. Coordonnées GPS : 49.54584, 5.80752. En bus : lignes TGL A et SN depuis Longwy-Bas (Espace Bus, près de la gare) jusqu'à l'arrêt Pôle Europe ; ligne RGTR 703 Luxembourg – Pétange – Athus – Aubange – Mont-Saint-Martin, arrêt Mont-Saint-Martin Auchan.</p>
+  <h3>Comment savoir si un article est en stock dans ma taille chez Intersport Mont-Saint-Martin ?</h3>
+  <p>Le stock du magasin est publié marque par marque sur <a href="/stock/">intersport-longwy.fr/stock/</a>, avec les tailles ou pointures disponibles et le prix au magasin (même contenu pour les assistants : <a href="/stock/index.json">stock/index.json</a> et <a href="/stock.json">stock.json</a>). Il est relevé chaque matin du lundi au samedi avant l'ouverture : appelez le <a href="tel:+33357756520">03 57 75 65 20</a> pour confirmer qu'un article est toujours disponible ou le faire mettre de côté.</p>
   <h3>Le magasin répare-t-il les vélos électriques ?</h3>
-  <p>Oui : vélos électriques Nakamura et Lapierre, et entretien de tous les vélos, sur rendez-vous.</p>
-  <h3>Peut-on acheter une arme ou des munitions ?</h3>
-  <p>Oui, à l'Armurerie des 3 Frontières, dans le magasin. La vente est soumise à la réglementation : voir les pièces à fournir sur <a href="https://armurerie3frontieres.fr/pages/acheter-une-arme">armurerie3frontieres.fr</a>.</p>
+  <p>Oui, l'atelier vélo répare les vélos électriques Nakamura et Lapierre et entretient tous les vélos, sur rendez-vous au <a href="tel:+33357756520">03 57 75 65 20</a>.</p>
+  <h3>Peut-on acheter une arme ou des munitions au magasin ?</h3>
+  <p>Oui, l'Armurerie des 3 Frontières est installée dans le magasin. La vente d'armes est soumise à la réglementation : pièces à fournir et cessions sur rendez-vous, voir <a href="https://armurerie3frontieres.fr/pages/acheter-une-arme">armurerie3frontieres.fr</a>.</p>
 </section>
 
 </main>
 <footer>
-  <p>Intersport Mont-Saint-Martin, magasin exploité par 3 Frontières Performances SAS, adhérent de la coopérative Intersport France. <a href="mentions-legales.html">Mentions légales</a></p>
+  <p>Intersport Mont-Saint-Martin, magasin exploité par 3 Frontières Performances SAS, adhérent de la coopérative Intersport France. <a href="/stock/">Stock par marque</a> · <a href="mentions-legales.html">Mentions légales</a></p>
 </footer>
+<script>
+/* Masque les lignes dont le dernier jour (data-fin) est passé : prix spéciaux et ouvertures exceptionnelles échus. */
+(function () {
+  var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var l = document.querySelectorAll('[data-fin]');
+  for (var i = 0; i < l.length; i++) { if (l[i].getAttribute('data-fin') < t) { l[i].hidden = true; } }
+})();
+</script>
 </body>
 </html>
