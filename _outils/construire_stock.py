@@ -363,6 +363,15 @@ def main():
                'fichiers': index}, open(os.path.join(rep, 'index.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
 
+    # Pages HTML du stock par marque (référencement Google, demande de Damien du 19/12/2026) :
+    # stock/index.html, stock/<marque>.html, stock/autres-marques.html, stock/sitemap.xml.
+    # Une erreur ici ne doit jamais empêcher la publication du stock JSON / CSV.
+    try:
+        import pages_html
+        print('Pages HTML du stock : ' + json.dumps(pages_html.generer(DEPOT), ensure_ascii=False), file=sys.stderr)
+    except Exception as ex:
+        print('ATTENTION : pages HTML du stock non générées : ' + repr(ex), file=sys.stderr)
+
     json.dump(rayons, open(cache_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     interdit = re.compile(r'pump|stk val|pxa|marge|nego|prix_achat', re.I)
     publie = open(os.path.join(DEPOT, 'stock.json'), encoding='utf-8').read()

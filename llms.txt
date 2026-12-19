@@ -25,4 +25,5 @@
 ## Pages
 
 - [Accueil : infos pratiques, services, rayons, questions fréquentes](https://www.intersport-longwy.fr/)
-- [Mentions légales](https://www.intersport-longwy.fr/mentions-legales.html)
+- [Stock du magasin par marque, en pages lisibles](https://www.intersport-longwy.fr/stock/) : une page par marque (par exemple https://www.intersport-longwy.fr/stock/nike.html, https://www.intersport-longwy.fr/stock/comme-des-loups.html), rayon par rayon, avec le modèle, la couleur, les tailles disponibles au relevé et le prix au magasin ; les petites marques sont sur https://www.intersport-longwy.fr/stock/autres-marques.html. Mêmes données que les fichiers JSON ci-dessus, régénérées chaque matin.
+- [Mentions légales et licence des données (CC BY 4.0, source à citer : Intersport Mont-Saint-Martin, intersport-longwy.fr)](https://www.intersport-longwy.fr/mentions-legales.html)
