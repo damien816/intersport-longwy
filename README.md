@@ -15,3 +15,9 @@ Pages statiques publiées par GitHub Pages, mises à jour par Claude.
 - Données structurées de l'accueil : deux `Dataset` (stock et prix spéciaux) avec `description`, `creator`, `license` (CC BY 4.0, décision du 19/12/2026, voir mentions légales) ; FAQ balisée = FAQ visible (règle Google).
 - Construction : `_outils/construire_stock.py` (le dossier `_outils` n'est pas publié par GitHub Pages). Jamais de prix d'achat, de PUMP, de valeur de stock ni de marge dans les fichiers publiés.
 - Prix spéciaux : `prix-speciaux.json` (vocabulaire : « prix spécial », jamais « promotion », « remise » ni « réduction » ; prix de référence = prix catalogue du fournisseur).
+
+## Pages d'erreur et anciennes adresses (20/12/2026)
+
+- `404.html` : page affichée par GitHub Pages pour toute adresse inexistante (anciennes adresses du site Amen, liens cassés), en `noindex`, avec les liens utiles (accueil, accès, stock, prix spéciaux) et le téléphone.
+- `1/contacts_1322858.html` : ancienne page de contact du site Amen, trouvée en 404 par la Search Console ; redirection immédiate (meta refresh 0) vers l'accueil, section Accès. Même méthode pour toute autre ancienne adresse qui garderait des liens externes.
+- `m.intersport-longwy.fr` (ancien site mobile) pointe encore vers GitHub Pages dans la zone DNS Amen, sans être revendiqué par ce dépôt : à supprimer chez Amen, ou à protéger par la vérification du domaine dans GitHub (Settings > Pages > Verified domains).
