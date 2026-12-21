@@ -16,6 +16,7 @@ Les quantités par taille ne sont pas affichées (seulement les tailles en stock
 Demande de Damien du 19/12/2026 (référencement du site).
 """
 import datetime, html, json, os, re, unicodedata
+import horaires
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 DEPOT = os.path.dirname(ICI)
@@ -268,7 +269,9 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
 """
 
 
-def encart_magasin(releve):
+def encart_magasin(releve, aujourdhui=''):
+    exc = horaires.exceptions(aujourdhui)
+    exc = f'<p><strong>Horaires des fêtes :</strong> {e(exc)}.</p>' if exc else ''
     return (f'<div class="encart"><p>Stock relevé {e(releve)}. Il a pu changer depuis : pour vérifier qu’un article '
             f'est toujours là ou le faire mettre de côté, appelez le magasin au <a class="tel" href="{TEL_LIEN}">{TEL}</a> '
             f'(depuis le Luxembourg ou la Belgique : +33 3 57 75 65 20).</p>'
@@ -276,7 +279,7 @@ def encart_magasin(releve):
             'à côté de Longwy, face à l\'hypermarché Auchan et à 2 km du Luxembourg. Ouvert du lundi au samedi de 9 h à 19 h, '
             'parking gratuit. <a href="https://www.google.com/maps/search/?api=1&amp;query=Intersport%20Mont-Saint-Martin'
             '&amp;query_place_id=ChIJfZcl_h_I6kcRUQCZpobhpyc">Itinéraire</a>. '
-            'Prix TTC valables au magasin uniquement.</p></div>')
+            f'Prix TTC valables au magasin uniquement.</p>{exc}</div>')
 
 
 def generer(depot=DEPOT):
@@ -349,7 +352,7 @@ def generer(depot=DEPOT):
             desc = (f'{n} en stock chez Intersport Mont-Saint-Martin (Longwy), à 5 min du Luxembourg : {nb}'
                     + (f' ({", ".join(top)}…)' if top else '') + f', avec tailles et prix au magasin. Relevé du {jjmm(aujourdhui)}.')
             sommaire, corps, packs = sections(g)
-            corps_html = (encart_magasin(releve) + note_packs(packs)
+            corps_html = (encart_magasin(releve, aujourdhui) + note_packs(packs)
                           + (f'<h2>Sommaire</h2><ul class="sommaire">{"".join(sommaire)}</ul>' if len(sommaire) > 1 else '')
                           + ''.join(corps))
             sous = f'{nb} {e(n)} en stock au relevé {e(releve)} · tailles et prix au magasin'
@@ -358,7 +361,7 @@ def generer(depot=DEPOT):
                     'pour connaître les articles disponibles au magasin.')
             corps_html = (f'<p>Aucun article {e(n)} n’apparaît dans le stock relevé {e(releve)}. La marque est habituellement '
                           f'vendue au magasin : appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a> pour savoir ce qui est '
-                          'disponible ou à venir.</p>' + encart_magasin(releve))
+                          'disponible ou à venir.</p>' + encart_magasin(releve, aujourdhui))
             sous = f'Marque vendue au magasin Intersport Mont-Saint-Martin, à Longwy'
         if fichiers_json.get(mq):
             corps_html += ('<p class="encart">Pour les assistants et les agents, mêmes données en JSON : '
@@ -385,7 +388,7 @@ def generer(depot=DEPOT):
         _, corps, _ = sections(generiques, niveau_univers=False)
         blocs.append('<h2 id="autres-articles">Autres articles</h2>' + ''.join(corps))
     chemin = '/stock/autres-marques.html'
-    corps_html = (encart_magasin(releve)
+    corps_html = (encart_magasin(releve, aujourdhui)
                   + f'<p>Marques présentes en petite quantité au magasin : {e(", ".join(liste_autres))}.</p>'
                   + ''.join(blocs)
                   + '<p><a href="/stock/">Toutes les marques en stock au magasin</a> · <a href="/">Accueil</a></p>')
@@ -400,7 +403,7 @@ def generer(depot=DEPOT):
     total = len(doc['articles'])
     lis = ''.join(f'<li><a href="{e(c)}">{e(n)}</a> ({nombre(k)})</li>' for c, n, k, _ in sorted(pages, key=lambda p: slug(p[1])))
     chemin = '/stock/'
-    corps_html = (encart_magasin(releve)
+    corps_html = (encart_magasin(releve, aujourdhui)
                   + '<p>Chaque page de marque liste les articles en stock au magasin, rayon par rayon, avec le modèle, la couleur, '
                     'les tailles ou pointures disponibles au relevé et le prix au magasin (prix spécial ou prix pack compris).</p>'
                   + f'<h2>Marques</h2><ul class="marques">{lis}</ul>'

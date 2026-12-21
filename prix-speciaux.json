@@ -5,9 +5,26 @@
   "lieu": "Prix spéciaux valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr ni dans un autre magasin).",
   "prix_de_reference": "Prix catalogue du fournisseur, TTC, de l'article.",
   "formule": "prix_final_ttc = prix_catalogue_ttc × coefficient, arrondi au centime",
-  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus. Un article déjà en prix spécial (Lacoste, Fred Perry, Lyle & Scott, prix magasin permanent) n'entre pas dans un prix pack.",
+  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus. Un article déjà en prix spécial (blousons, Lacoste, Fred Perry, Lyle & Scott, prix magasin permanent) n'entre pas dans un prix pack.",
   "stock": "https://www.intersport-longwy.fr/stock.json (index par marque : https://www.intersport-longwy.fr/stock/index.json) : stock du magasin, avec prix_catalogue, prix_final et, pour les articles concernés, prix_pack déjà calculés pour chaque article.",
   "prix_speciaux": [
+    {
+      "id": "prix-special-blousons",
+      "libelle": "Tous les blousons, doudounes et parkas (pas les vestes de survêtement)",
+      "perimetre": {
+        "type_article": "blouson",
+        "inclus": "blousons, doudounes, parkas, y compris sans manches",
+        "exclus": "vestes de survêtement, coupe-vent, vestes de ski",
+        "marques": "toutes"
+      },
+      "coefficient": 0.7,
+      "ecart_avec_prix_catalogue": "30 % de moins que le prix catalogue",
+      "valable_jusqu_au": "permanent",
+      "exemple": {
+        "prix_catalogue_ttc": 120.0,
+        "prix_final_ttc": 84.0
+      }
+    },
     {
       "id": "lacoste-2026-12-31",
       "libelle": "Toute la marque Lacoste",
