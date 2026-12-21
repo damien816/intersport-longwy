@@ -267,10 +267,12 @@ def main():
 
     articles.sort(key=lambda x: (x['marque'], x['article'], x['id']))
     articles = [{k: x[k] for k in ORDRE if k in x} for x in articles]
+    import horaires
+    exc = horaires.exceptions(a.aujourdhui)
     doc = {
         'magasin': 'Intersport Mont-Saint-Martin (Longwy), Avenue de l\'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin',
         'telephone': '+33 3 57 75 65 20',
-        'horaires': 'Du lundi au samedi, 9 h – 19 h',
+        'horaires': 'Du lundi au samedi, 9 h – 19 h' + (' ; sauf ' + exc if exc else ''),
         'stock_au': a.stock_au,
         'mise_a_jour': a.aujourdhui,
         'a_savoir': A_SAVOIR + ([
@@ -326,7 +328,7 @@ def main():
         par_marque.setdefault(x['marque'], []).append(x)
     index, base = [], 'https://www.intersport-longwy.fr/stock/'
     def ecrire(nom, marque, groupe, rayon=None):
-        entete = {'magasin': doc['magasin'], 'telephone': doc['telephone'], 'stock_au': a.stock_au,
+        entete = {'magasin': doc['magasin'], 'telephone': doc['telephone'], 'horaires': doc['horaires'], 'stock_au': a.stock_au,
                   'a_savoir': doc['a_savoir'], 'marque': marque}
         if rayon:
             entete['univers'] = rayon if rayon != 'CHAUSSURES' else 'toutes les chaussures de la marque'
@@ -357,7 +359,7 @@ def main():
                 parts = [q for p in parts for q in ((p[:len(p) // 2], p[len(p) // 2:]) if taille(p) > 80000 else (p,))]
             for i, p in enumerate(parts, 1):
                 ecrire(f'{sm}--{slug(univers)}' + (f'-{i}' if len(parts) > 1 else '') + '.json', marque, p, univers)
-    json.dump({'magasin': doc['magasin'], 'telephone': doc['telephone'], 'stock_au': a.stock_au,
+    json.dump({'magasin': doc['magasin'], 'telephone': doc['telephone'], 'horaires': doc['horaires'], 'stock_au': a.stock_au,
                'mise_a_jour': a.aujourdhui, 'a_savoir': doc['a_savoir'] + [
                    'Le stock est découpé par marque (et, pour les grandes marques, en un fichier pour toutes les chaussures de la marque et un par univers pour le reste) : ouvrir le fichier url de la marque cherchée ; types_d_articles résume ce que contient chaque fichier. Le fichier complet est https://www.intersport-longwy.fr/stock.json (environ 4 Mo, trop long pour être lu d’un coup par la plupart des assistants).'],
                'fichiers': index}, open(os.path.join(rep, 'index.json'), 'w', encoding='utf-8'),

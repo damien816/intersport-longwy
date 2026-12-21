@@ -46,6 +46,12 @@
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "19:00"}
   ],
+  "specialOpeningHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-24", "opens": "09:00", "closes": "17:30"},
+    {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00"},
+    {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2026-12-31", "opens": "09:00", "closes": "17:30"},
+    {"@type": "OpeningHoursSpecification", "validFrom": "2027-01-01", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}
+  ],
   "areaServed": ["Longwy", "Mont-Saint-Martin", "Pays-Haut", "Luxembourg", "Province de Luxembourg (Belgique)"],
   "brand": {"@type": "Brand", "name": "Intersport"},
   "parentOrganization": {
@@ -83,7 +89,7 @@
     {"@type": "Question", "name": "Où se trouve le magasin Intersport de Longwy ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Au Parc des Trois Frontières (Pôle Europe), avenue de l'Europe, 54350 Mont-Saint-Martin, à côté de Longwy et à quelques minutes du Luxembourg (Rodange) et de la Belgique (Aubange)."}},
     {"@type": "Question", "name": "Quels sont les horaires du magasin ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Du lundi au samedi de 9 h à 19 h. Fermé le dimanche."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Du lundi au samedi de 9 h à 19 h. Fermé le dimanche. Fêtes de fin d'année : fermeture à 17 h 30 le jeudi 24 et le jeudi 31 décembre 2026 ; magasin fermé le vendredi 25 décembre 2026 et le vendredi 1er janvier 2027."}},
     {"@type": "Question", "name": "Quelles marques trouve-t-on chez Intersport Mont-Saint-Martin ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Notamment Nike, adidas, Puma, Lacoste, Jack & Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson & Cherry, ASICS, Salomon, Timberland, New Balance, Hoka, Lotto, Deeluxe, Legenders, Redskins, Fred Perry, Levi's, Converse, Skechers, Columbia, Merrell, Rossignol, Arena, Kappa (maillots du FC Metz), ainsi que les vélos Nakamura et Lapierre. L'armurerie du magasin vend notamment Glock, Stoeger, Gamo et les munitions Geco."}},
     {"@type": "Question", "name": "Comment venir au magasin Intersport Mont-Saint-Martin ?",
@@ -147,6 +153,10 @@
       <table>
         <tr><td>Lundi au samedi</td><td>9 h – 19 h</td></tr>
         <tr><td>Dimanche</td><td>Fermé</td></tr>
+        <tr data-fin="2026-12-24"><td>Jeudi 24 décembre 2026</td><td>9 h – 17 h 30</td></tr>
+        <tr data-fin="2026-12-25"><td>Vendredi 25 décembre 2026</td><td>Fermé</td></tr>
+        <tr data-fin="2026-12-31"><td>Jeudi 31 décembre 2026</td><td>9 h – 17 h 30</td></tr>
+        <tr data-fin="2027-01-01"><td>Vendredi 1er janvier 2027</td><td>Fermé</td></tr>
       </table>
     </div>
   </div>
@@ -176,6 +186,7 @@
   <p>Prix spéciaux valables uniquement au magasin Intersport Mont-Saint-Martin. Prix de référence : prix catalogue du fournisseur (TTC). Non cumulables : un seul prix spécial par article, sans autre avantage en plus. Mise à jour le 21 décembre 2026.</p>
   <table class="prix">
     <tr><th>Articles</th><th>Prix final</th><th>Exemple</th><th>Jusqu'au</th></tr>
+    <tr><td>Tous les blousons, doudounes et parkas (pas les vestes de survêtement)</td><td>prix catalogue × 0,70 (30 % de moins)</td><td>120 € → 84 €</td><td>permanent</td></tr>
     <tr data-fin="2026-12-31"><td>Toute la marque Lacoste</td><td>prix catalogue × 0,70 (30 % de moins)</td><td>100 € → 70 €</td><td>jeudi 31 décembre 2026 inclus</td></tr>
     <tr data-fin="2026-12-31"><td>Toute la marque Fred Perry</td><td>prix catalogue × 0,70 (30 % de moins)</td><td>100 € → 70 €</td><td>jeudi 31 décembre 2026 inclus</td></tr>
     <tr data-fin="2026-12-31"><td>Toute la marque Lyle &amp; Scott</td><td>prix catalogue × 0,70 (30 % de moins)</td><td>100 € → 70 €</td><td>jeudi 31 décembre 2026 inclus</td></tr>
@@ -232,7 +243,7 @@
   <h3>Où se trouve le magasin Intersport de Longwy ?</h3>
   <p>Au Parc des Trois Frontières (Pôle Europe), avenue de l'Europe, 54350 Mont-Saint-Martin, à côté de Longwy et à quelques minutes du Luxembourg (Rodange) et de la Belgique (Aubange).</p>
   <h3>Quels sont les horaires du magasin ?</h3>
-  <p>Du lundi au samedi de 9 h à 19 h. Fermé le dimanche.</p>
+  <p>Du lundi au samedi de 9 h à 19 h. Fermé le dimanche. Fêtes de fin d'année : fermeture à 17 h 30 le jeudi 24 et le jeudi 31 décembre 2026 ; magasin fermé le vendredi 25 décembre 2026 et le vendredi 1er janvier 2027.</p>
   <h3>Quelles marques trouve-t-on chez Intersport Mont-Saint-Martin ?</h3>
   <p>Notamment Nike, adidas, Puma, Lacoste, Jack &amp; Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson &amp; Cherry, ASICS, Salomon, Timberland, New Balance, Hoka, Lotto, Deeluxe, Legenders, Redskins, Fred Perry, Levi's, Converse, Skechers, Columbia, Merrell, Rossignol, Arena, Kappa (maillots du FC Metz), ainsi que les vélos Nakamura et Lapierre. L'armurerie du magasin vend notamment Glock, Stoeger, Gamo et les munitions Geco.</p>
   <h3>Comment venir au magasin Intersport Mont-Saint-Martin ?</h3>
