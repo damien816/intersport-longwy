@@ -5,9 +5,79 @@
   "lieu": "Prix spéciaux valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr ni dans un autre magasin).",
   "prix_de_reference": "Prix catalogue du fournisseur, TTC, de l'article.",
   "formule": "prix_final_ttc = prix_catalogue_ttc × coefficient, arrondi au centime",
-  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus. Un article déjà en prix spécial (prix magasin permanent) n'entre pas dans un prix pack.",
+  "cumul": "Non cumulables : un seul prix spécial par article, et aucun autre avantage en plus. Un article déjà en prix spécial (Lacoste, Fred Perry, Lyle & Scott, prix magasin permanent) n'entre pas dans un prix pack.",
   "stock": "https://www.intersport-longwy.fr/stock.json (index par marque : https://www.intersport-longwy.fr/stock/index.json) : stock du magasin, avec prix_catalogue, prix_final et, pour les articles concernés, prix_pack déjà calculés pour chaque article.",
   "prix_speciaux": [
+    {
+      "id": "lacoste-2026-12-31",
+      "libelle": "Toute la marque Lacoste",
+      "perimetre": {
+        "marque": "Lacoste",
+        "type_article": "tous"
+      },
+      "coefficient": 0.7,
+      "ecart_avec_prix_catalogue": "30 % de moins que le prix catalogue",
+      "valable_jusqu_au": "2026-12-31",
+      "exemple": {
+        "prix_catalogue_ttc": 100.0,
+        "prix_final_ttc": 70.0
+      }
+    },
+    {
+      "id": "fred-perry-2026-12-31",
+      "libelle": "Toute la marque Fred Perry",
+      "perimetre": {
+        "marque": "Fred Perry",
+        "type_article": "tous"
+      },
+      "coefficient": 0.7,
+      "ecart_avec_prix_catalogue": "30 % de moins que le prix catalogue",
+      "valable_jusqu_au": "2026-12-31",
+      "exemple": {
+        "prix_catalogue_ttc": 100.0,
+        "prix_final_ttc": 70.0
+      }
+    },
+    {
+      "id": "lyle-et-scott-2026-12-31",
+      "libelle": "Toute la marque Lyle & Scott",
+      "perimetre": {
+        "marque": "Lyle et Scott",
+        "type_article": "tous"
+      },
+      "coefficient": 0.7,
+      "ecart_avec_prix_catalogue": "30 % de moins que le prix catalogue",
+      "valable_jusqu_au": "2026-12-31",
+      "exemple": {
+        "prix_catalogue_ttc": 100.0,
+        "prix_final_ttc": 70.0
+      }
+    },
+    {
+      "id": "pack-chaussures-2026-12-31",
+      "libelle": "Deux paires de chaussures achetées ensemble : la moins chère des deux à moitié prix",
+      "perimetre": {
+        "type_article": "chaussures",
+        "marques": "toutes",
+        "inclus": "baskets, chaussures de running, de trail, de football, de basketball, de tennis, de training, de randonnée, de ville et boots, sandales, bottes, claquettes, tongs, chaussons (eau, escalade), chaussures bébé et enfant",
+        "types_exclus": [
+          "chaussures de ski"
+        ],
+        "exclus": "chaussures de ski, accessoires (lacets, semelles, produits d'entretien), et toute paire déjà en prix spécial (par exemple les chaussures Lacoste ou Fred Perry)",
+        "dans_le_stock": "les paires concernées portent prix_pack dans stock.json"
+      },
+      "condition": "Achat de deux paires de chaussures en même temps, au magasin.",
+      "calcul": "la paire la plus chère au prix catalogue ; la moins chère des deux au prix catalogue × 0,50",
+      "coefficient_paire_la_moins_chere": 0.5,
+      "valable_jusqu_au": "2026-12-31",
+      "exemple": {
+        "paire_a_prix_catalogue_ttc": 100.0,
+        "paire_b_prix_catalogue_ttc": 80.0,
+        "total_final_ttc": 140.0
+      },
+      "condition_courte": "2 paires de chaussures achetées ensemble",
+      "paire_achetee_seule": "Pas de prix spécial : une paire achetée seule est au prix catalogue (prix_final)."
+    },
     {
       "id": "prix-pack-jeans",
       "libelle": "Prix pack jeans : deux jeans achetés ensemble",
