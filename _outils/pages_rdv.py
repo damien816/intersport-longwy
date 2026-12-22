@@ -252,7 +252,7 @@ def cession():
     ]
     ld = [{'@type': 'Service', '@id': url + '#service', 'name': "Cession d'arme entre particuliers", 'serviceType': "Transfert d'arme entre particuliers par un armurier",
            'description': "Enregistrement d'une cession d'arme entre particuliers dans le SIA, sur rendez-vous d'une heure à l'armurerie.", 'url': url, 'areaServed': ['Longwy', 'Mont-Saint-Martin', 'Meurthe-et-Moselle', 'Meuse', 'Moselle'],
-           'provider': {'@type': 'Store', 'name': 'Armurerie des 3 Frontières', 'url': 'https://armurerie3frontieres.fr/', 'image': SITE + '/images/cession-arme.png', 'telephone': '+33189313871', 'address': ADRESSE, 'geo': GEO},
+           'provider': {'@type': 'Store', 'name': 'Armurerie des 3 Frontières', 'url': 'https://armurerie3frontieres.fr/', 'image': SITE + '/images/cession-arme.png', 'priceRange': '€€', 'telephone': '+33189313871', 'address': ADRESSE, 'geo': GEO},
            'offers': {'@type': 'Offer', 'price': '30.00', 'priceCurrency': 'EUR', 'description': 'Prix par arme'}, 'potentialAction': reserver(url)},
           fil("Cession d'arme", url), faq_ld(faq)]
     haut = '''<h1>Cession d'arme entre particuliers à Longwy</h1>
