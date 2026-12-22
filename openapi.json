@@ -1,0 +1,278 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Rendez-vous Intersport Mont-Saint-Martin (Longwy)",
+  "version": "1.0",
+  "description": "Atelier vélo et cessions d'armes à l'Armurerie des 3 Frontières. Lire d'abord les horaires libres, faire valider le jour, l'heure et la prestation par le client, puis réserver. La réservation est réelle et immédiate : aucun essai. Annulation : +33 3 57 75 65 20."
+ },
+ "servers": [
+  {
+   "url": "https://standard-3fp-relais.damiengrzelak-dg.workers.dev"
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "horairesLibres",
+    "summary": "Horaires libres des 10 prochains jours",
+    "parameters": [
+     {
+      "name": "action",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "const": "creneaux_web"
+      }
+     },
+     {
+      "name": "service",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "atelier",
+        "armurerie"
+       ]
+      },
+      "description": "atelier = atelier vélo ; armurerie = cession d'arme"
+     },
+     {
+      "name": "prestation",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "forfait_standard",
+        "forfait_premium",
+        "forfait_electrique",
+        "revision_6_mois",
+        "pneu",
+        "derailleur",
+        "purge_frein",
+        "devoilage",
+        "accessoires",
+        "autre",
+        "diagnostic_vae",
+        "devoilage_electrique",
+        "depot_gros_travaux"
+       ]
+      },
+      "description": "Obligatoire pour l'atelier. forfait_standard = Forfait Standard – 29,99 € ; forfait_premium = Forfait Premium – 49,99 € ; forfait_electrique = Forfait Électrique – 69,99 € ; revision_6_mois = Révision des 6 mois, vélo acheté chez Intersport – offerte ; pneu = Crevaison, pneu ou chambre à air – 10 € ; derailleur = Réglage du dérailleur – 10 € ; purge_frein = Purge de frein hydraulique – 15 € ; devoilage = Dévoilage de roue – 15 € ; accessoires = Montage d'un accessoire – 8 € ; autre = Autre réparation, à décrire ; diagnostic_vae = Diagnostic à la valise – 15 € ; devoilage_electrique = Dévoilage de roue électrique – 30 € ; depot_gros_travaux = Dépôt du vélo pour gros travaux ou commande de pièces"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Horaires libres (heure de Paris)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "duree_minutes": {
+           "type": "integer"
+          },
+          "dernier_jour_possible": {
+           "type": "string",
+           "description": "AAAA-MM-JJ"
+          },
+          "jours": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "date": {
+              "type": "string",
+              "description": "AAAA-MM-JJ"
+             },
+             "jour": {
+              "type": "string",
+              "description": "Jour en toutes lettres"
+             },
+             "creneaux": {
+              "type": "array",
+              "items": {
+               "type": "string",
+               "description": "AAAA-MM-JJTHH:MM"
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "reserver",
+    "summary": "Réserver un horaire, avec l'accord du client",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "action",
+         "service",
+         "debut",
+         "nom",
+         "telephone",
+         "accord_client"
+        ],
+        "properties": {
+         "action": {
+          "type": "string",
+          "const": "reserver_web"
+         },
+         "service": {
+          "type": "string",
+          "enum": [
+           "atelier",
+           "armurerie"
+          ]
+         },
+         "prestation": {
+          "type": "string",
+          "enum": [
+           "forfait_standard",
+           "forfait_premium",
+           "forfait_electrique",
+           "revision_6_mois",
+           "pneu",
+           "derailleur",
+           "purge_frein",
+           "devoilage",
+           "accessoires",
+           "autre",
+           "diagnostic_vae",
+           "devoilage_electrique",
+           "depot_gros_travaux"
+          ],
+          "description": "Obligatoire pour l'atelier"
+         },
+         "debut": {
+          "type": "string",
+          "description": "Valeur exacte d'un créneau libre, AAAA-MM-JJTHH:MM"
+         },
+         "nom": {
+          "type": "string",
+          "description": "Nom et prénom du client",
+          "maxLength": 80
+         },
+         "telephone": {
+          "type": "string",
+          "description": "Téléphone du client (France, Luxembourg, Belgique, Allemagne)",
+          "maxLength": 25
+         },
+         "marque": {
+          "type": "string",
+          "description": "Marque du vélo, obligatoire pour l'atelier",
+          "maxLength": 60
+         },
+         "electrique": {
+          "type": "string",
+          "description": "oui si le vélo est électrique (Nakamura et Lapierre seulement)",
+          "enum": [
+           "oui",
+           "non"
+          ]
+         },
+         "compte_sia": {
+          "type": "string",
+          "description": "oui si l'acheteur a déjà créé son compte SIA ; obligatoire pour une cession d'arme",
+          "enum": [
+           "oui",
+           "non"
+          ]
+         },
+         "accord_client": {
+          "type": "string",
+          "description": "oui seulement si le client a validé le jour, l'heure et la transmission de son nom et de son téléphone",
+          "enum": [
+           "oui",
+           "non"
+          ]
+         },
+         "details": {
+          "type": "string",
+          "description": "Problème du vélo, ou catégorie et nombre d'armes. Aucun numéro d'arme ni pièce d'identité.",
+          "maxLength": 400
+         },
+         "assistant": {
+          "type": "string",
+          "description": "Nom de l'assistant qui réserve",
+          "maxLength": 40
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok = true : réservé. ok = false : refusé, voir erreur.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "ok": {
+             "type": "boolean",
+             "const": true
+            },
+            "rendez_vous": {
+             "type": "string",
+             "description": "Jour et heure"
+            },
+            "a_apporter": {
+             "type": "string",
+             "description": "À transmettre au client"
+            },
+            "annulation": {
+             "type": "string",
+             "description": "Comment annuler"
+            },
+            "message": {
+             "type": "string",
+             "description": "Confirmation"
+            }
+           }
+          },
+          {
+           "type": "object",
+           "properties": {
+            "ok": {
+             "type": "boolean",
+             "const": false
+            },
+            "code": {
+             "type": "string",
+             "description": "Motif du refus : creneau (horaire pris), vae, compte_sia, accord_client, telephone, limite…"
+            },
+            "erreur": {
+             "type": "string",
+             "description": "Explication en français"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
