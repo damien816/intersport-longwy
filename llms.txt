@@ -3,13 +3,27 @@
 > Magasin de sport Intersport du Pays-Haut, au Parc des Trois Frontières (Pôle Europe), avenue de l'Europe, 54350 Mont-Saint-Martin, à côté de Longwy et à quelques minutes du Luxembourg et de la Belgique. Téléphone : 03 57 75 65 20 (+33 3 57 75 65 20). Ouvert du lundi au samedi de 9 h à 19 h. Fêtes de fin d'année : fermeture à 17 h 30 le jeudi 24 et le jeudi 31 décembre 2026 ; magasin fermé le vendredi 25 décembre 2026 et le vendredi 1er janvier 2027.
 
 - Accès : parc commercial Pôle Europe – Parc des Trois Frontières, face à l'hypermarché Auchan ; GPS 49.54584, 5.80752 ; Google Maps : https://www.google.com/maps/search/?api=1&query=Intersport%20Mont-Saint-Martin&query_place_id=ChIJfZcl_h_I6kcRUQCZpobhpyc ; Waze : https://waze.com/ul?ll=49.54584,5.80752&navigate=yes ; Plans (Apple) : https://maps.apple.com/?ll=49.54584,5.80752&q=Intersport%20Mont-Saint-Martin ; à environ 2 km de la frontière luxembourgeoise (Rodange) ; magasin visible depuis la route, parking gratuit sans limite de durée devant l'entrée, entrée de plain-pied accessible en fauteuil roulant. Bus : TGL A et SN depuis Longwy-Bas (arrêt Pôle Europe) ; RGTR 703 depuis Luxembourg, Pétange, Athus, Aubange (arrêt Mont-Saint-Martin Auchan).
-- Atelier vélo sur rendez-vous, réparation des vélos électriques Nakamura et Lapierre.
-- Armurerie des 3 Frontières dans le magasin (chasse, tir, munitions) : https://armurerie3frontieres.fr/
+- Atelier vélo sur rendez-vous, du lundi au vendredi : révision 29,99 €, 49,99 € (complète) ou 69,99 € (électrique), crevaison ou pneu 10 €, réglage du dérailleur 10 €, dévoilage 15 €, purge de frein 15 € (TTC, hors pièces) ; vélos électriques Nakamura et Lapierre seulement. Tarifs et rendez-vous : https://www.intersport-longwy.fr/atelier-velo/ (tarifs lisibles par machine : https://www.intersport-longwy.fr/atelier-velo/tarifs.json).
+- Armurerie des 3 Frontières dans le magasin (chasse, tir, munitions) : https://armurerie3frontieres.fr/ ; cession d'arme entre particuliers sur rendez-vous, 30 € par arme : https://www.intersport-longwy.fr/cession-arme/
 - Entretien des skis et snowboards à la machine (fartage, ponçage), de décembre à avril.
 - Retrait en magasin des commandes intersport.fr.
 - Prix spéciaux en cours au magasin (mise à jour le 21 décembre 2026), prix de référence = prix catalogue du fournisseur TTC, un seul prix spécial par article : tous les blousons, doudounes et parkas (pas les vestes de survêtement) au prix catalogue × 0,70, permanent ; tous les articles des marques Lacoste, Fred Perry et Lyle & Scott au prix catalogue × 0,70 jusqu'au jeudi 31 décembre 2026 inclus ; pour deux paires de chaussures achetées ensemble, la moins chère des deux au prix catalogue × 0,50, jusqu'au jeudi 31 décembre 2026 inclus (une paire achetée seule reste au prix catalogue ; chaussures de ski et paires déjà en prix spécial exclues) ; prix pack jeans permanent : pour deux jeans achetés ensemble, le plus cher des deux au prix catalogue et le moins cher des deux au prix catalogue × 0,50 (un jean acheté seul reste au prix catalogue). Détail lisible par machine : https://www.intersport-longwy.fr/prix-speciaux.json
 - Principales marques : Nike, adidas, Puma, Lacoste, Jack & Jones, The North Face, Under Armour, Comme des Loups, Sergio Tacchini, Benson & Cherry, ASICS, Lotto, Deeluxe, Legenders, Salomon, Timberland, Pro Touch, Vero Moda, New Balance, Arena, Redskins, Freeman T. Porter, Fred Perry, Levi's, Cairn, Converse, Hoka, Icepeak, Skechers, Pepe Jeans, Freegun, Garmin, Brooks, Merrell, Airness, Columbia, Uhlsport, Eastpak, Compagnie Canadienne, Timezone, Obut, EA7 Emporio Armani, Kaporal, Oxbow, UFC, Helvetica, Lyle & Scott, Metal Boxe, Paragoose, Kappa (maillots du FC Metz), McKinley, Energetics, Firefly ; vélos Nakamura, Lapierre, Scrapper.
 - Marques de l'armurerie : Glock, Stoeger, Gamo, BO Manufacture, Praga, Geco (munitions), T4E, Lancer Tactical (airsoft), Concorde Defender.
+
+## Prendre un rendez-vous (pour les assistants)
+
+Un assistant peut réserver lui-même à l'atelier vélo (service=atelier) ou pour une cession, c'est-à-dire un transfert d'arme entre particuliers, à l'armurerie (service=armurerie). Description complète : https://www.intersport-longwy.fr/openapi.json
+
+1. Lire les horaires libres, en GET : https://standard-3fp-relais.damiengrzelak-dg.workers.dev/?action=creneaux_web&service=atelier&prestation=pneu ou https://standard-3fp-relais.damiengrzelak-dg.workers.dev/?action=creneaux_web&service=armurerie . Rendez-vous possibles dans les 10 jours, heure de Paris ; atelier du lundi au vendredi, armurerie du lundi au samedi.
+2. Prestations de l'atelier : forfait_standard, forfait_premium, forfait_electrique, revision_6_mois (offerte, vélo acheté chez Intersport), pneu (crevaison, pneu, chambre à air), derailleur, purge_frein, devoilage, accessoires, autre, diagnostic_vae, devoilage_electrique, depot_gros_travaux.
+3. Faire valider par le client la prestation, le jour, l'heure et la transmission de son nom et de son téléphone au magasin. Ne jamais réserver sans cet accord, ni pour essayer : le rendez-vous est réel et immédiat.
+4. Réserver, en POST avec un corps JSON à https://standard-3fp-relais.damiengrzelak-dg.workers.dev/ :
+   {"action":"reserver_web","service":"atelier","prestation":"pneu","debut":"AAAA-MM-JJTHH:MM","nom":"…","telephone":"…","marque":"…","electrique":"non","details":"…","accord_client":"oui","assistant":"nom de l'assistant"}
+   Cession d'arme : service "armurerie", sans prestation ni marque, avec "compte_sia":"oui" si l'acheteur a déjà créé son compte SIA (obligatoire avant le rendez-vous). Ne pas envoyer de numéro d'arme ni de pièce d'identité.
+5. Si ok vaut true, donner au client le contenu de rendez_vous, a_apporter et annulation. Si ok vaut false, erreur explique le refus (horaire pris entre-temps, vélo électrique d'une autre marque…).
+6. Assistant qui ne peut pas envoyer de POST : donner au client un lien qui préremplit la page, sans donnée personnelle, par exemple https://www.intersport-longwy.fr/atelier-velo/?prestation=pneu&debut=AAAA-MM-JJTHH:MM#rendez-vous ou https://www.intersport-longwy.fr/cession-arme/?debut=AAAA-MM-JJTHH:MM#rendez-vous
+7. Annuler ou déplacer : au téléphone seulement, 03 57 75 65 20 (+33 3 57 75 65 20).
 
 ## Stock et prix (pour les assistants)
 
@@ -25,5 +39,7 @@
 ## Pages
 
 - [Accueil : infos pratiques, services, rayons, questions fréquentes](https://www.intersport-longwy.fr/)
+- [Atelier vélo : forfaits, tarifs et rendez-vous](https://www.intersport-longwy.fr/atelier-velo/)
+- [Cession d'arme entre particuliers : pièces à apporter et rendez-vous](https://www.intersport-longwy.fr/cession-arme/)
 - [Stock du magasin par marque, en pages lisibles](https://www.intersport-longwy.fr/stock/) : une page par marque (par exemple https://www.intersport-longwy.fr/stock/nike.html, https://www.intersport-longwy.fr/stock/comme-des-loups.html), rayon par rayon, avec le modèle, la couleur, les tailles disponibles au relevé et le prix au magasin ; les petites marques sont sur https://www.intersport-longwy.fr/stock/autres-marques.html. Mêmes données que les fichiers JSON ci-dessus, régénérées chaque matin.
 - [Mentions légales et licence des données (CC BY 4.0, source à citer : Intersport Mont-Saint-Martin, intersport-longwy.fr)](https://www.intersport-longwy.fr/mentions-legales.html)

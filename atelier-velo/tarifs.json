@@ -1,0 +1,123 @@
+{
+ "atelier": "Atelier vélo Intersport Mont-Saint-Martin (Longwy)",
+ "mise_a_jour": "2026-12-22",
+ "monnaie": "EUR",
+ "prix": "TTC, hors pièces",
+ "page": "https://www.intersport-longwy.fr/atelier-velo/",
+ "telephone": "+33357756520",
+ "jours": "du lundi au vendredi, sur rendez-vous (10 jours à l'avance au plus)",
+ "velos_electriques": "marques Nakamura et Lapierre seulement",
+ "forfaits": [
+  {
+   "prestation": "forfait_standard",
+   "nom": "Forfait Standard",
+   "prix": 29.99,
+   "comprend": [
+    "Contrôle, réglage et serrage de la direction, des freins, de la transmission, des manivelles, des pédales et de la selle",
+    "Pression des pneus",
+    "Lubrification de la transmission"
+   ]
+  },
+  {
+   "prestation": "forfait_premium",
+   "nom": "Forfait Premium",
+   "prix": 49.99,
+   "comprend": [
+    "Tout le forfait Standard",
+    "Remplacement des câbles et gaines (transmission et freins)",
+    "Purge des freins hydrauliques",
+    "Changement des patins ou plaquettes de frein",
+    "Dévoilage des roues si nécessaire",
+    "Réglage des axes et moyeux de roue",
+    "Changement de la chaîne et de la cassette"
+   ]
+  },
+  {
+   "prestation": "forfait_electrique",
+   "nom": "Forfait Électrique",
+   "prix": 69.99,
+   "comprend": [
+    "Tout le forfait Standard et tout le forfait Premium",
+    "Entretien et protection des connexions électriques",
+    "Contrôle du frein coupe-circuit, de l'assistance au pédalage et à la marche, de l'affichage de la vitesse",
+    "Diagnostic des moteurs Nakamura : mise à jour, état de la batterie, du moteur et de l'afficheur",
+    "Recherche et résolution des codes erreur (moteurs Naka E-Power et Brose)"
+   ]
+  }
+ ],
+ "reparations": [
+  {
+   "prestation": "pneu",
+   "nom": "Changement de pneu ou de chambre à air (crevaison)",
+   "prix": 10,
+   "precision": "Hors pneu et chambre à air"
+  },
+  {
+   "nom": "Changement de pneu ou de chambre à air, roue avec moyeu",
+   "prix": 25,
+   "precision": "Hors pneu et chambre à air"
+  },
+  {
+   "prestation": "derailleur",
+   "nom": "Réglage du dérailleur",
+   "prix": 10,
+   "precision": "Avec lubrification de la transmission"
+  },
+  {
+   "prestation": "purge_frein",
+   "nom": "Purge de frein hydraulique",
+   "prix": 15,
+   "precision": "Frein avant ou arrière"
+  },
+  {
+   "prestation": "devoilage",
+   "nom": "Dévoilage de roue",
+   "prix": 15,
+   "precision": "Roue avant ou arrière"
+  },
+  {
+   "prestation": "devoilage_electrique",
+   "nom": "Dévoilage de roue de vélo électrique",
+   "prix": 30,
+   "precision": "Roue avant ou arrière, Nakamura et Lapierre"
+  },
+  {
+   "prestation": "diagnostic_vae",
+   "nom": "Passage à la valise de diagnostic (vélo électrique)",
+   "prix": 15,
+   "precision": "Nakamura et Lapierre, compatibilité à voir avec le technicien"
+  },
+  {
+   "prestation": "accessoires",
+   "nom": "Montage d'un accessoire",
+   "prix": 8,
+   "precision": "Béquille, sonnette, porte-bidon…"
+  },
+  {
+   "nom": "Identification du vélo (MFC)",
+   "prix": 10,
+   "precision": "Enregistrement de votre vélo auprès de la MFC"
+  }
+ ],
+ "main_d_oeuvre": [
+  {
+   "duree": "15 minutes",
+   "prix": 10
+  },
+  {
+   "duree": "30 minutes",
+   "prix": 20
+  },
+  {
+   "duree": "60 minutes",
+   "prix": 40
+  }
+ ],
+ "offert": [
+  {
+   "prestation": "revision_6_mois",
+   "nom": "Révision des 6 mois",
+   "condition": "vélo acheté chez Intersport"
+  }
+ ]
+}
