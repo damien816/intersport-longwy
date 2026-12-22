@@ -237,6 +237,9 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
               'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u}
                                    for i, (n, u) in enumerate(fil)]}
     fil_html = ' › '.join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in fil[:-1]) + f' › {e(fil[-1][0])}'
+    # Lien vers l'atelier vélo sur les pages des marques de vélos (référencement, 22/12/2026)
+    velo = ('<p class="encart">Vélo à réviser ou à réparer ? <a href="/atelier-velo/">Tarifs et rendez-vous de l’atelier vélo</a>.</p>\n'
+            if chemin in ('/stock/nakamura.html', '/stock/lapierre.html', '/stock/scrapper.html') else '')
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -251,6 +254,10 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{SITE}/images/magasin.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(fil_ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>
 </head>
@@ -262,8 +269,8 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
 </header>
 <main>
 {corps}
-</main>
-<footer><p><a href="/">Intersport Mont-Saint-Martin</a>, Avenue de l'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin · <a href="{TEL_LIEN}">{TEL}</a> · du lundi au samedi, 9 h – 19 h · magasin exploité par 3 Frontières Performances SAS · <a href="/mentions-legales.html">Mentions légales</a></p></footer>
+{velo}</main>
+<footer><p><a href="/">Intersport Mont-Saint-Martin</a>, Avenue de l'Europe, Parc des Trois Frontières, 54350 Mont-Saint-Martin · <a href="{TEL_LIEN}">{TEL}</a> · du lundi au samedi, 9 h – 19 h · <a href="/atelier-velo/">Atelier vélo : tarifs et rendez-vous</a> · <a href="/cession-arme/">Cession d'arme</a> · magasin exploité par 3 Frontières Performances SAS · <a href="/mentions-legales.html">Mentions légales</a></p></footer>
 </body>
 </html>
 """

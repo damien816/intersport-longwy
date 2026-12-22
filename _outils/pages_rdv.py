@@ -85,7 +85,9 @@ def faq_html(faq):
     return '\n'.join(f'  <h3>{e(q, False)}</h3>\n  <p>{e(r, False).replace("03 57 75 65 20", PIED_TEL)}</p>' for q, r in faq)
 
 
-def page(url, titre, desc, ld, haut, corps):
+def page(url, titre, desc, ld, haut, corps, image):
+    ld = ld + [{'@type': 'WebPage', '@id': url, 'url': url, 'name': titre, 'description': desc, 'inLanguage': 'fr', 'dateModified': MAJ,
+                'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + image, 'width': 1200, 'height': 630}}]
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -100,6 +102,13 @@ def page(url, titre, desc, ld, haut, corps):
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="service-desc" type="application/openapi+json" href="/openapi.json" title="Prise de rendez-vous pour les assistants IA">
 <link rel="stylesheet" href="/rdv.css">
 <script type="application/ld+json">
@@ -162,7 +171,7 @@ def atelier():
               [(f[2] + ' – révision vélo', f[3], f[4] + ' : ' + ' ; '.join(f[5]) + '. Hors pièces.') for f in FORFAITS] + [(r[1], r[2], r[3]) for r in REPARATIONS]]
     ld = [{'@type': 'BikeStore', '@id': url + '#atelier', 'name': 'Atelier vélo Intersport Mont-Saint-Martin (Longwy)',
            'description': 'Réparation, entretien et révision de vélos, vélos électriques Nakamura et Lapierre, sur rendez-vous du lundi au vendredi.',
-           'url': url, 'telephone': '+33357756520', 'priceRange': '8 € – 70 €', 'address': ADRESSE, 'geo': GEO, 'areaServed': VILLES,
+           'url': url, 'image': SITE + '/images/atelier-velo.png', 'telephone': '+33357756520', 'priceRange': '8 € – 70 €', 'address': ADRESSE, 'geo': GEO, 'areaServed': VILLES,
            'parentOrganization': {'@id': SITE + '/#magasin'}, 'potentialAction': reserver(url),
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': "Tarifs de l'atelier vélo (TTC)", 'itemListElement': offres}},
           fil('Atelier vélo', url), faq_ld(faq)]
@@ -218,9 +227,9 @@ def atelier():
 </section>'''
     d = RACINE / 'atelier-velo'
     d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(page(url, 'Réparation vélo Longwy : tarifs et rendez-vous | Intersport Mont-Saint-Martin',
-        'Réparation et révision de vélo à côté de Longwy : forfaits dès 29,99 €, crevaison 10 €, vélos électriques Nakamura et Lapierre. Rendez-vous en ligne, à 2 km du Luxembourg.',
-        ld, haut, corps), encoding='utf-8')
+    (d / 'index.html').write_text(page(url, 'Réparation vélo Longwy : tarifs et rendez-vous | Intersport',
+        'Atelier vélo à Mont-Saint-Martin, près de Longwy : révision dès 29,99 €, crevaison 10 €, vélos électriques Nakamura et Lapierre. Rendez-vous en ligne.',
+        ld, haut, corps, '/images/atelier-velo.png'), encoding='utf-8')
     (d / 'tarifs.json').write_text(json.dumps({
         'atelier': 'Atelier vélo Intersport Mont-Saint-Martin (Longwy)', 'mise_a_jour': MAJ, 'monnaie': 'EUR', 'prix': 'TTC, hors pièces', 'page': url,
         'telephone': '+33357756520', 'jours': 'du lundi au vendredi, sur rendez-vous (10 jours à l\'avance au plus)',
@@ -243,7 +252,7 @@ def cession():
     ]
     ld = [{'@type': 'Service', '@id': url + '#service', 'name': "Cession d'arme entre particuliers", 'serviceType': "Transfert d'arme entre particuliers par un armurier",
            'description': "Enregistrement d'une cession d'arme entre particuliers dans le SIA, sur rendez-vous d'une heure à l'armurerie.", 'url': url, 'areaServed': ['Longwy', 'Mont-Saint-Martin', 'Meurthe-et-Moselle', 'Meuse', 'Moselle'],
-           'provider': {'@type': 'Store', 'name': 'Armurerie des 3 Frontières', 'url': 'https://armurerie3frontieres.fr/', 'telephone': '+33189313871', 'address': ADRESSE, 'geo': GEO},
+           'provider': {'@type': 'Store', 'name': 'Armurerie des 3 Frontières', 'url': 'https://armurerie3frontieres.fr/', 'image': SITE + '/images/cession-arme.png', 'telephone': '+33189313871', 'address': ADRESSE, 'geo': GEO},
            'offers': {'@type': 'Offer', 'price': '30.00', 'priceCurrency': 'EUR', 'description': 'Prix par arme'}, 'potentialAction': reserver(url)},
           fil("Cession d'arme", url), faq_ld(faq)]
     haut = '''<h1>Cession d'arme entre particuliers à Longwy</h1>
@@ -280,9 +289,9 @@ def cession():
 </section>'''
     d = RACINE / 'cession-arme'
     d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(page(url, "Cession d'arme à Longwy : rendez-vous en ligne, 30 € | Armurerie des 3 Frontières",
-        "Transfert d'arme entre particuliers à Mont-Saint-Martin, à côté de Longwy : 30 € par arme, pièces à apporter, compte SIA, rendez-vous en ligne à l'Armurerie des 3 Frontières.",
-        ld, haut, corps), encoding='utf-8')
+    (d / 'index.html').write_text(page(url, "Cession d'arme à Longwy, 30 € : rendez-vous à l'armurerie",
+        "Transfert d'arme entre particuliers à l'Armurerie des 3 Frontières, près de Longwy : 30 € par arme, pièces à apporter, rendez-vous en ligne.",
+        ld, haut, corps, '/images/cession-arme.png'), encoding='utf-8')
 
 
 def openapi():

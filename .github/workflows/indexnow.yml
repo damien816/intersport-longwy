@@ -23,6 +23,7 @@ on:
       - 'atelier-velo/**'
       - 'cession-arme/**'
       - 'openapi.json'
+      - 'images/**'
       - 'llms.txt'
       - 'mentions-legales.html'
       - 'sitemap.xml'
