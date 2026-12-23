@@ -254,7 +254,7 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(url)}">
-<meta property="og:image" content="{SITE}/images/magasin.png">
+<meta property="og:image" content="{SITE}/images/magasin.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
