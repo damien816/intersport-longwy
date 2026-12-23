@@ -30,3 +30,7 @@ Pages statiques publiées par GitHub Pages, mises à jour par Claude.
 - Limites : 2 rendez-vous à venir par numéro, 12 réservations en ligne par jour et par service, champ piège, accord du client obligatoire, vélos électriques Nakamura et Lapierre seulement, compte SIA obligatoire pour une cession. Réservation refusée en GET (pas de nom ni de téléphone dans une adresse).
 - Essai : un nom contenant « essai » crée un vrai événement (à supprimer) et envoie le mail à Damien seulement.
 - Référencement (22/12/2026) : image de partage par page (`images/*.png`, 1200 × 630, à remplacer par de vraies photos), icône du site (`favicon.*`, dessin propre, pas le logo Intersport), titres de 60 caractères environ, descriptions de 155 au plus. Toutes les pages du stock renvoient vers l'atelier et la cession d'arme (pied de page de `_outils/pages_html.py`).
+
+## Photo de la façade (23/12/2026, fournie par Damien)
+
+- `images/facade-16x9.jpg` (et `-836` pour mobile), `facade-4x3.jpg`, `facade-1x1.jpg` : haut de l'accueil et champ `image` du JSON-LD du magasin. `images/magasin.jpg` (1200 × 630) : aperçu de partage de l'accueil et des pages du stock ; `magasin.png` (ancien visuel) reste en ligne pour les partages déjà faits. Pour changer la photo, remplacer ces fichiers en gardant les noms et les dimensions.
