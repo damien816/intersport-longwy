@@ -51,16 +51,16 @@
         "revision_6_mois",
         "pneu",
         "derailleur",
+        "freins_derailleur",
         "purge_frein",
         "devoilage",
         "accessoires",
         "autre",
         "diagnostic_vae",
-        "devoilage_electrique",
         "depot_gros_travaux"
        ]
       },
-      "description": "Obligatoire pour l'atelier. forfait_standard = Forfait Standard – 29,99 € ; forfait_premium = Forfait Premium – 49,99 € ; forfait_electrique = Forfait Électrique – 69,99 € ; revision_6_mois = Révision des 6 mois, vélo acheté chez Intersport – offerte ; pneu = Crevaison, pneu ou chambre à air – 10 € ; derailleur = Réglage du dérailleur – 10 € ; purge_frein = Purge de frein hydraulique – 15 € ; devoilage = Dévoilage de roue – 15 € ; accessoires = Montage d'un accessoire – 8 € ; autre = Autre réparation, à décrire ; diagnostic_vae = Diagnostic à la valise – 15 € ; devoilage_electrique = Dévoilage de roue électrique – 30 € ; depot_gros_travaux = Dépôt du vélo pour gros travaux ou commande de pièces"
+      "description": "Obligatoire pour l'atelier. forfait_standard = Forfait Standard – 29,99 € ; forfait_premium = Forfait Premium – 49,99 € ; forfait_electrique = Forfait Électrique – 69,99 € ; revision_6_mois = Révision des 6 mois, vélo acheté dans notre magasin – offerte ; pneu = Crevaison, pneu ou chambre à air – 10 € ; derailleur = Réglage du dérailleur – 10 € ; freins_derailleur = Réglage des freins ou patins – 10 € ; purge_frein = Purge de frein hydraulique – 15 € ; devoilage = Dévoilage de roue, vélo sans moteur – 15 € ; accessoires = Montage d'un accessoire – 8 € ; autre = Autre réparation (plaquettes, câble, chaîne, cassette, rayon, moyeu…), à décrire ; diagnostic_vae = Diagnostic à la valise – 15 € ; depot_gros_travaux = Dépôt du vélo pour gros travaux ou commande de pièces"
      }
     ],
     "responses": {
@@ -149,12 +149,12 @@
            "revision_6_mois",
            "pneu",
            "derailleur",
+           "freins_derailleur",
            "purge_frein",
            "devoilage",
            "accessoires",
            "autre",
            "diagnostic_vae",
-           "devoilage_electrique",
            "depot_gros_travaux"
           ],
           "description": "Obligatoire pour l'atelier"
@@ -180,7 +180,7 @@
          },
          "electrique": {
           "type": "string",
-          "description": "oui si le vélo est électrique (Nakamura et Lapierre seulement)",
+          "description": "oui si le vélo est électrique (Nakamura, Lapierre et Sunn seulement)",
           "enum": [
            "oui",
            "non"

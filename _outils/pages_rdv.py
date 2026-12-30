@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pages « atelier vélo » et « cession d'arme », avec prise de rendez-vous (demande de Damien du 22/12/2026).
 
-Source unique des prix : TARIFS ci-dessous (affiches envoyées par Eugenia le 05/12/2026, prix TTC).
+Source unique des prix : FORFAITS et REPARATIONS ci-dessous (affiches d'Eugenia du 05/12/2026, puis ses réponses du 26/12/2026, prix TTC).
 Écrit atelier-velo/index.html, atelier-velo/tarifs.json, cession-arme/index.html et openapi.json.
 Les horaires libres et les réservations viennent du script Google du standard (voir README).
 Relancer après tout changement : python3 _outils/pages_rdv.py
@@ -13,7 +13,7 @@ import pathlib
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.intersport-longwy.fr'
 API = 'https://standard-3fp-relais.damiengrzelak-dg.workers.dev/'
-MAJ = '2026-12-22'
+MAJ = '2026-12-30'
 e = html.escape
 
 FORFAITS = [  # clé, classe, nom, prix, résumé, contenu
@@ -24,31 +24,36 @@ FORFAITS = [  # clé, classe, nom, prix, résumé, contenu
         'Tout le forfait Standard', 'Remplacement des câbles et gaines (transmission et freins)', 'Purge des freins hydrauliques',
         'Changement des patins ou plaquettes de frein', 'Dévoilage des roues si nécessaire', 'Réglage des axes et moyeux de roue',
         'Changement de la chaîne et de la cassette']),
-    ('forfait_electrique', 'e', 'Forfait Électrique', 69.99, 'Vélos électriques Nakamura et Lapierre', [
+    ('forfait_electrique', 'e', 'Forfait Électrique', 69.99, 'Vélos électriques Nakamura, Lapierre et Sunn', [
         'Tout le forfait Standard et tout le forfait Premium', 'Entretien et protection des connexions électriques',
         'Contrôle du frein coupe-circuit, de l\'assistance au pédalage et à la marche, de l\'affichage de la vitesse',
-        'Diagnostic des moteurs Nakamura : mise à jour, état de la batterie, du moteur et de l\'afficheur',
-        'Recherche et résolution des codes erreur (moteurs Naka E-Power et Brose)']),
+        'Diagnostic des moteurs Ananda (Nakamura) et Bosch (Lapierre, Sunn) : mise à jour, état de la batterie, du moteur et de l\'afficheur',
+        'Recherche et résolution des codes erreur']),
 ]
 REPARATIONS = [  # clé de réservation (ou ''), libellé, prix, précision
     ('pneu', 'Changement de pneu ou de chambre à air (crevaison)', 10, 'Hors pneu et chambre à air'),
-    ('', 'Changement de pneu ou de chambre à air, roue avec moyeu', 25, 'Hors pneu et chambre à air'),
     ('derailleur', 'Réglage du dérailleur', 10, 'Avec lubrification de la transmission'),
+    ('freins_derailleur', 'Réglage des freins ou changement des patins', 10, 'Hors patins'),
+    ('autre', 'Changement des plaquettes de frein', 5, 'Hors plaquettes'),
+    ('autre', 'Changement d\'un câble ou d\'une gaine', 10, 'Hors câble et gaine'),
+    ('autre', 'Changement de la chaîne', 10, 'Hors chaîne'),
+    ('autre', 'Changement de la cassette', 15, 'Hors cassette'),
+    ('autre', 'Remplacement d\'un rayon', 15, 'Hors rayon'),
+    ('autre', 'Entretien d\'un moyeu de roue à billes', 25, 'Dégraissage, contrôle des billes, cônes et cuvettes, graissage et réglage du jeu'),
     ('purge_frein', 'Purge de frein hydraulique', 15, 'Frein avant ou arrière'),
-    ('devoilage', 'Dévoilage de roue', 15, 'Roue avant ou arrière'),
-    ('devoilage_electrique', 'Dévoilage de roue de vélo électrique', 30, 'Roue avant ou arrière, Nakamura et Lapierre'),
-    ('diagnostic_vae', 'Passage à la valise de diagnostic (vélo électrique)', 15, 'Nakamura et Lapierre, compatibilité à voir avec le technicien'),
+    ('devoilage', 'Dévoilage de roue', 15, 'Roue avant ou arrière, vélo sans moteur'),
+    ('diagnostic_vae', 'Passage à la valise de diagnostic (vélo électrique)', 15, 'Moteurs Ananda (Nakamura) et Bosch (Lapierre, Sunn)'),
     ('accessoires', 'Montage d\'un accessoire', 8, 'Béquille, sonnette, porte-bidon…'),
     ('', 'Identification du vélo (MFC)', 10, 'Enregistrement de votre vélo auprès de la MFC'),
 ]
 MAIN_OEUVRE = [('15 minutes', 10), ('30 minutes', 20), ('60 minutes', 40)]
 OPTIONS = [  # menu du formulaire
     ('Révisions', [('forfait_standard', 'Forfait Standard – 29,99 €'), ('forfait_premium', 'Forfait Premium – 49,99 €'),
-                   ('forfait_electrique', 'Forfait Électrique – 69,99 €'), ('revision_6_mois', 'Révision des 6 mois, vélo acheté chez Intersport – offerte')]),
-    ('Réparations', [('pneu', 'Crevaison, pneu ou chambre à air – 10 €'), ('derailleur', 'Réglage du dérailleur – 10 €'),
-                     ('purge_frein', 'Purge de frein hydraulique – 15 €'), ('devoilage', 'Dévoilage de roue – 15 €'),
-                     ('accessoires', 'Montage d\'un accessoire – 8 €'), ('autre', 'Autre réparation, à décrire')]),
-    ('Vélo électrique (Nakamura, Lapierre)', [('diagnostic_vae', 'Diagnostic à la valise – 15 €'), ('devoilage_electrique', 'Dévoilage de roue électrique – 30 €')]),
+                   ('forfait_electrique', 'Forfait Électrique – 69,99 €'), ('revision_6_mois', 'Révision des 6 mois, vélo acheté dans notre magasin – offerte')]),
+    ('Réparations', [('pneu', 'Crevaison, pneu ou chambre à air – 10 €'), ('derailleur', 'Réglage du dérailleur – 10 €'), ('freins_derailleur', 'Réglage des freins ou patins – 10 €'),
+                     ('purge_frein', 'Purge de frein hydraulique – 15 €'), ('devoilage', 'Dévoilage de roue, vélo sans moteur – 15 €'),
+                     ('accessoires', 'Montage d\'un accessoire – 8 €'), ('autre', 'Autre réparation (plaquettes, câble, chaîne, cassette, rayon, moyeu…), à décrire')]),
+    ('Vélo électrique (Nakamura, Lapierre, Sunn)', [('diagnostic_vae', 'Diagnostic à la valise – 15 €')]),
     ('Gros travaux', [('depot_gros_travaux', 'Dépôt du vélo pour gros travaux ou commande de pièces')]),
 ]
 PIED_TEL = '<a href="tel:+33357756520">03 57 75 65 20</a>'
@@ -156,12 +161,12 @@ def atelier():
     url = SITE + '/atelier-velo/'
     faq = [
         ('Combien coûte une révision de vélo à Longwy ?', "À l'atelier Intersport de Mont-Saint-Martin, à côté de Longwy, la révision coûte 29,99 € (forfait Standard), 49,99 € (forfait Premium, révision complète) ou 69,99 € (forfait Électrique). Prix TTC de la main-d'œuvre, hors pièces."),
-        ('Faut-il prendre rendez-vous ?', "Oui. Le rendez-vous se prend sur cette page ou au 03 57 75 65 20, du lundi au vendredi, jusqu'à 10 jours à l'avance. L'atelier ne prend pas de rendez-vous le samedi."),
-        ('Combien de temps dure une réparation ?', "Avec un rendez-vous, votre vélo est pris en charge tout de suite. Comptez 5 à 10 minutes pour une crevaison ou un pneu, 10 à 15 minutes pour un réglage de freins ou de dérailleur, 15 minutes pour un dévoilage et 30 à 45 minutes pour une révision complète."),
-        ('Dois-je laisser mon vélo à l\'atelier ?', "Seulement pour les gros travaux avec commande de pièces et pour le diagnostic d'un vélo électrique. L'atelier vous rappelle ensuite pour vous donner le résultat."),
-        ('Réparez-vous les vélos électriques ?', "Oui, ceux des marques Nakamura et Lapierre. L'atelier ne répare pas les vélos électriques des autres marques."),
-        ('Réparez-vous les vélos qui ne viennent pas d\'Intersport ?', "Oui, l'atelier entretient les vélos sans moteur de toutes les marques."),
-        ('La révision des 6 mois est-elle offerte ?', "Oui, pour les vélos achetés chez Intersport. Choisissez « Révision des 6 mois » au moment du rendez-vous."),
+        ('Faut-il prendre rendez-vous ?', "Oui. Le rendez-vous se prend sur cette page ou au 03 57 75 65 20, du lundi au vendredi, jusqu'à 10 jours à l'avance. L'atelier ne prend ni rendez-vous ni dépôt de vélo le samedi, mais vous pouvez venir y récupérer un vélo réparé."),
+        ('Combien de temps dure une réparation ?', "Avec un rendez-vous, votre vélo est pris en charge tout de suite. Comptez 5 à 10 minutes pour une crevaison ou un pneu, 10 à 15 minutes pour un réglage de freins ou de dérailleur, 15 minutes pour un dévoilage, 30 minutes pour une purge de frein et 45 minutes pour un forfait de révision."),
+        ('Dois-je laisser mon vélo à l\'atelier ?', "Non pour les forfaits et les réparations courantes : le vélo est pris en charge à l'heure du rendez-vous. Il reste à l'atelier s'il faut commander des pièces ou le renvoyer à l'usine, et en général pour un diagnostic de vélo électrique. L'atelier vous rappelle ensuite."),
+        ('Réparez-vous les vélos électriques ?', "Oui, ceux des marques Nakamura (moteurs Ananda), Lapierre et Sunn (moteurs Bosch), avec un logiciel de diagnostic pour chacun de ces moteurs. L'atelier ne répare pas les vélos électriques des autres marques et ne dévoile pas les roues de vélo électrique."),
+        ('Réparez-vous les vélos qui ne viennent pas d\'Intersport ?', "Oui, l'atelier répare les vélos sans moteur de toutes les marques. Seule exception : les vélos achetés sur des sites internet étrangers."),
+        ('La révision des 6 mois est-elle offerte ?', "Oui, pour les vélos achetés dans notre magasin de Mont-Saint-Martin, sur présentation de la preuve d'achat. Choisissez « Révision des 6 mois » au moment du rendez-vous."),
         ('Puis-je venir du Luxembourg ou de Belgique ?', "Oui. Le magasin est à environ 2 km de Rodange et à quelques minutes d'Aubange et d'Athus, avec un parking gratuit devant l'entrée. Depuis l'étranger, appelez le +33 3 57 75 65 20."),
         ('Un assistant IA peut-il prendre rendez-vous pour moi ?', "Oui. ChatGPT, Claude, Gemini ou un autre assistant peut lire les horaires libres et, s'il sait envoyer une demande en ligne, réserver avec votre accord. Le mode d'emploi pour les assistants est sur intersport-longwy.fr/llms.txt."),
     ]
@@ -170,8 +175,8 @@ def atelier():
                'itemOffered': {'@type': 'Service', 'name': n, 'description': d}} for n, p, d in
               [(f[2] + ' – révision vélo', f[3], f[4] + ' : ' + ' ; '.join(f[5]) + '. Hors pièces.') for f in FORFAITS] + [(r[1], r[2], r[3]) for r in REPARATIONS]]
     ld = [{'@type': 'BikeStore', '@id': url + '#atelier', 'name': 'Atelier vélo Intersport Mont-Saint-Martin (Longwy)',
-           'description': 'Réparation, entretien et révision de vélos, vélos électriques Nakamura et Lapierre, sur rendez-vous du lundi au vendredi.',
-           'url': url, 'image': SITE + '/images/atelier-velo.png', 'telephone': '+33357756520', 'priceRange': '8 € – 70 €', 'address': ADRESSE, 'geo': GEO, 'areaServed': VILLES,
+           'description': 'Réparation, entretien et révision de vélos, vélos électriques Nakamura, Lapierre et Sunn, sur rendez-vous du lundi au vendredi.',
+           'url': url, 'image': [SITE + '/images/atelier-velo.jpg', SITE + '/images/atelier-velo-poste.jpg', SITE + '/images/atelier-velo-comptoir.jpg'], 'telephone': '+33357756520', 'priceRange': '5 € – 70 €', 'address': ADRESSE, 'geo': GEO, 'areaServed': VILLES,
            'parentOrganization': {'@id': SITE + '/#magasin'}, 'potentialAction': reserver(url),
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': "Tarifs de l'atelier vélo (TTC)", 'itemListElement': offres}},
           fil('Atelier vélo', url), faq_ld(faq)]
@@ -182,7 +187,8 @@ def atelier():
     haut = '''<h1>Réparation et révision de vélo à Longwy</h1>
 <p>L'atelier vélo d'Intersport Mont-Saint-Martin révise et répare votre vélo sur rendez-vous, du lundi au vendredi. Les prix sont affichés, vous choisissez votre horaire et le vélo est pris en charge dès votre arrivée.</p>
 <div class="actions"><a class="bouton" href="#rendez-vous">Prendre rendez-vous</a><a href="tel:+33357756520">03 57 75 65 20</a></div>'''
-    corps = f'''<section id="forfaits">
+    corps = f'''<div class="photos"><img src="/images/atelier-velo-poste.jpg" width="1080" height="720" fetchpriority="high" alt="Vélo électrique sur le pied de l'atelier vélo Intersport de Mont-Saint-Martin, devant l'établi et l'outillage"><img src="/images/atelier-velo-comptoir.jpg" width="750" height="500" alt="Atelier vélo du magasin : vélo en réparation, roues et pièces détachées"></div>
+<section id="forfaits">
   <h2>Forfaits de révision</h2>
   <div class="forfaits">
 {forfaits}
@@ -195,9 +201,9 @@ def atelier():
   <table>
     <tr><th>Réparation</th><th>Prix TTC</th></tr>
 {lignes}
-    <tr><td>Autre réparation (freins, pièces à remplacer…)<small>Main-d'œuvre au temps passé, hors pièces · <a href="#rendez-vous" data-choisir="autre">Réserver</a></small></td><td class="m">{'<br>'.join(f'{t} : {eur(p)}' for t, p in MAIN_OEUVRE)}</td></tr>
+    <tr><td>Autre réparation<small>Main-d'œuvre au temps passé, hors pièces · <a href="#rendez-vous" data-choisir="autre">Réserver</a></small></td><td class="m">{'<br>'.join(f'{t} : {eur(p)}' for t, p in MAIN_OEUVRE)}</td></tr>
   </table>
-  <p class="note">Tarifs au {int(MAJ[8:])} décembre 2026. La révision des 6 mois est offerte pour les vélos achetés chez Intersport.</p>
+  <p class="note">Tarifs au {int(MAJ[8:])} décembre 2026. La révision des 6 mois est offerte pour les vélos achetés dans notre magasin, avec la preuve d'achat.</p>
 </section>
 
 <section id="rendez-vous" class="rdv">
@@ -206,7 +212,7 @@ def atelier():
     <div><label class="l" for="prestation">Prestation</label><select id="prestation" name="prestation" required><option value="">Choisir…</option>{opts}</select></div>
 {COMMUN}
     <div><label class="l" for="marque">Marque du vélo</label><input type="text" id="marque" name="marque" required maxlength="60"></div>
-    <label class="case"><input type="checkbox" id="electrique" name="electrique"><span>C'est un vélo électrique (réparation des marques Nakamura et Lapierre seulement)</span></label>
+    <label class="case"><input type="checkbox" id="electrique" name="electrique"><span>C'est un vélo électrique (réparation des marques Nakamura, Lapierre et Sunn seulement)</span></label>
     <div><label class="l" for="details">Le problème, en quelques mots (facultatif)</label><textarea id="details" name="details" rows="3" maxlength="400"></textarea></div>
 {IDENTITE}
 {FIN}
@@ -228,16 +234,16 @@ def atelier():
     d = RACINE / 'atelier-velo'
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(page(url, 'Réparation vélo Longwy : tarifs et rendez-vous | Intersport',
-        'Atelier vélo à Mont-Saint-Martin, près de Longwy : révision dès 29,99 €, crevaison 10 €, vélos électriques Nakamura et Lapierre. Rendez-vous en ligne.',
-        ld, haut, corps, '/images/atelier-velo.png'), encoding='utf-8')
+        'Atelier vélo à Mont-Saint-Martin, près de Longwy : révision dès 29,99 €, crevaison 10 €, vélos électriques Nakamura, Lapierre, Sunn. Rendez-vous en ligne.',
+        ld, haut, corps, '/images/atelier-velo.jpg'), encoding='utf-8')
     (d / 'tarifs.json').write_text(json.dumps({
         'atelier': 'Atelier vélo Intersport Mont-Saint-Martin (Longwy)', 'mise_a_jour': MAJ, 'monnaie': 'EUR', 'prix': 'TTC, hors pièces', 'page': url,
         'telephone': '+33357756520', 'jours': 'du lundi au vendredi, sur rendez-vous (10 jours à l\'avance au plus)',
-        'velos_electriques': 'marques Nakamura et Lapierre seulement',
+        'velos_electriques': 'marques Nakamura, Lapierre et Sunn seulement',
         'forfaits': [{'prestation': k, 'nom': n, 'prix': p, 'comprend': l} for k, _, n, p, _, l in FORFAITS],
         'reparations': [{**({'prestation': k} if k else {}), 'nom': n, 'prix': p, 'precision': d_} for k, n, p, d_ in REPARATIONS],
         'main_d_oeuvre': [{'duree': t, 'prix': p} for t, p in MAIN_OEUVRE],
-        'offert': [{'prestation': 'revision_6_mois', 'nom': 'Révision des 6 mois', 'condition': 'vélo acheté chez Intersport'}]},
+        'offert': [{'prestation': 'revision_6_mois', 'nom': 'Révision des 6 mois', 'condition': 'vélo acheté au magasin Intersport Mont-Saint-Martin, avec la preuve d\'achat'}]},
         ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
@@ -315,7 +321,7 @@ def openapi():
                         'action': {'type': 'string', 'const': 'reserver_web'}, 'service': {'type': 'string', 'enum': ['atelier', 'armurerie']},
                         'prestation': {'type': 'string', 'enum': prest, 'description': 'Obligatoire pour l\'atelier'},
                         'debut': ch('Valeur exacte d\'un créneau libre, AAAA-MM-JJTHH:MM'), 'nom': ch('Nom et prénom du client', maxLength=80), 'telephone': ch('Téléphone du client (France, Luxembourg, Belgique, Allemagne)', maxLength=25),
-                        'marque': ch('Marque du vélo, obligatoire pour l\'atelier', maxLength=60), 'electrique': ch('oui si le vélo est électrique (Nakamura et Lapierre seulement)', enum=['oui', 'non']),
+                        'marque': ch('Marque du vélo, obligatoire pour l\'atelier', maxLength=60), 'electrique': ch('oui si le vélo est électrique (Nakamura, Lapierre et Sunn seulement)', enum=['oui', 'non']),
                         'compte_sia': ch('oui si l\'acheteur a déjà créé son compte SIA ; obligatoire pour une cession d\'arme', enum=['oui', 'non']),
                         'accord_client': ch('oui seulement si le client a validé le jour, l\'heure et la transmission de son nom et de son téléphone', enum=['oui', 'non']),
                         'details': ch('Problème du vélo, ou catégorie et nombre d\'armes. Aucun numéro d\'arme ni pièce d\'identité.', maxLength=400), 'assistant': ch('Nom de l\'assistant qui réserve', maxLength=40)}}}}},

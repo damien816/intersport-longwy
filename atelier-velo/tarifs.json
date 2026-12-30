@@ -1,12 +1,12 @@
 {
  "atelier": "Atelier vélo Intersport Mont-Saint-Martin (Longwy)",
- "mise_a_jour": "2026-12-22",
+ "mise_a_jour": "2026-12-30",
  "monnaie": "EUR",
  "prix": "TTC, hors pièces",
  "page": "https://www.intersport-longwy.fr/atelier-velo/",
  "telephone": "+33357756520",
  "jours": "du lundi au vendredi, sur rendez-vous (10 jours à l'avance au plus)",
- "velos_electriques": "marques Nakamura et Lapierre seulement",
+ "velos_electriques": "marques Nakamura, Lapierre et Sunn seulement",
  "forfaits": [
   {
    "prestation": "forfait_standard",
@@ -40,8 +40,8 @@
     "Tout le forfait Standard et tout le forfait Premium",
     "Entretien et protection des connexions électriques",
     "Contrôle du frein coupe-circuit, de l'assistance au pédalage et à la marche, de l'affichage de la vitesse",
-    "Diagnostic des moteurs Nakamura : mise à jour, état de la batterie, du moteur et de l'afficheur",
-    "Recherche et résolution des codes erreur (moteurs Naka E-Power et Brose)"
+    "Diagnostic des moteurs Ananda (Nakamura) et Bosch (Lapierre, Sunn) : mise à jour, état de la batterie, du moteur et de l'afficheur",
+    "Recherche et résolution des codes erreur"
    ]
   }
  ],
@@ -53,15 +53,52 @@
    "precision": "Hors pneu et chambre à air"
   },
   {
-   "nom": "Changement de pneu ou de chambre à air, roue avec moyeu",
-   "prix": 25,
-   "precision": "Hors pneu et chambre à air"
-  },
-  {
    "prestation": "derailleur",
    "nom": "Réglage du dérailleur",
    "prix": 10,
    "precision": "Avec lubrification de la transmission"
+  },
+  {
+   "prestation": "freins_derailleur",
+   "nom": "Réglage des freins ou changement des patins",
+   "prix": 10,
+   "precision": "Hors patins"
+  },
+  {
+   "prestation": "autre",
+   "nom": "Changement des plaquettes de frein",
+   "prix": 5,
+   "precision": "Hors plaquettes"
+  },
+  {
+   "prestation": "autre",
+   "nom": "Changement d'un câble ou d'une gaine",
+   "prix": 10,
+   "precision": "Hors câble et gaine"
+  },
+  {
+   "prestation": "autre",
+   "nom": "Changement de la chaîne",
+   "prix": 10,
+   "precision": "Hors chaîne"
+  },
+  {
+   "prestation": "autre",
+   "nom": "Changement de la cassette",
+   "prix": 15,
+   "precision": "Hors cassette"
+  },
+  {
+   "prestation": "autre",
+   "nom": "Remplacement d'un rayon",
+   "prix": 15,
+   "precision": "Hors rayon"
+  },
+  {
+   "prestation": "autre",
+   "nom": "Entretien d'un moyeu de roue à billes",
+   "prix": 25,
+   "precision": "Dégraissage, contrôle des billes, cônes et cuvettes, graissage et réglage du jeu"
   },
   {
    "prestation": "purge_frein",
@@ -73,19 +110,13 @@
    "prestation": "devoilage",
    "nom": "Dévoilage de roue",
    "prix": 15,
-   "precision": "Roue avant ou arrière"
-  },
-  {
-   "prestation": "devoilage_electrique",
-   "nom": "Dévoilage de roue de vélo électrique",
-   "prix": 30,
-   "precision": "Roue avant ou arrière, Nakamura et Lapierre"
+   "precision": "Roue avant ou arrière, vélo sans moteur"
   },
   {
    "prestation": "diagnostic_vae",
    "nom": "Passage à la valise de diagnostic (vélo électrique)",
    "prix": 15,
-   "precision": "Nakamura et Lapierre, compatibilité à voir avec le technicien"
+   "precision": "Moteurs Ananda (Nakamura) et Bosch (Lapierre, Sunn)"
   },
   {
    "prestation": "accessoires",
@@ -117,7 +148,7 @@
   {
    "prestation": "revision_6_mois",
    "nom": "Révision des 6 mois",
-   "condition": "vélo acheté chez Intersport"
+   "condition": "vélo acheté au magasin Intersport Mont-Saint-Martin, avec la preuve d'achat"
   }
  ]
 }
