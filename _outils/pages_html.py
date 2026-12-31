@@ -79,6 +79,15 @@ UNIVERS = {  # premier niveau du rayon Ginkoia -> titre de section
     'GLISSE URBAINE': 'Glisse urbaine (trottinettes, skate, rollers)', 'FITNESS DANSE': 'Fitness et danse',
     'DANSE ET GYMNASTIQUE': 'Danse et gymnastique', 'CHAUSSURES LOISIRS': 'Chaussures', 'CHAUSSURES': 'Chaussures',
 }
+# Pages par besoin, toutes marques (31/12/2026) : volontairement peu nombreuses, une par question réelle des clients.
+THEMES = [
+    {'slug': 'chaussures-running', 'nom': 'Chaussures de running et de trail',
+     'categories': ['chaussures de running', 'chaussures de trail'],
+     'question': 'Quelles marques de chaussures de running trouve-t-on à Longwy ?'},
+    {'slug': 'chaussures-randonnee', 'nom': 'Chaussures de randonnée',
+     'categories': ['chaussures de randonnée', 'chaussures de trail ou de randonnée'],
+     'question': 'Où acheter des chaussures de randonnée près de Longwy, Rodange ou Aubange ?'},
+]
 JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre',
         'novembre', 'décembre']
@@ -159,8 +168,15 @@ def couleur(x):
     return brut.lower()
 
 
-def tailles(x, stk):
-    vues = [t for t, q in stk.items() if q and q > 0]
+def en_stock(e):
+    """Tailles en stock d'un article (ou d'un coloris), avec ou sans quantités publiées."""
+    if 'tailles_en_stock' in e or 'tailles_en_stock_partiel' in e:
+        return list(e.get('tailles_en_stock') or e.get('tailles_en_stock_partiel') or [])
+    stk = e.get('stock_par_taille') or e.get('stock_par_taille_partiel') or {}
+    return [t for t, q in stk.items() if q and q > 0]
+
+
+def tailles(x, vues):
     if not vues:
         return ''
     if vues == ['TU']:
@@ -183,11 +199,12 @@ def ligne_article(x, parts_pack):
     if x.get('coloris'):
         for c in x['coloris']:
             lignes_couleur.append((couleur(c) if (c.get('couleur_principale') or c.get('couleur_fournisseur')) else '',
-                                   tailles(x, c.get('stock_par_taille') or {})))
+                                   tailles(x, en_stock(c))))
     else:
-        stk = x.get('stock_par_taille') or x.get('stock_par_taille_partiel') or {}
-        t = tailles(x, stk)
-        if x.get('stock_par_taille_partiel') and not x.get('stock_par_taille') and t:
+        t = tailles(x, en_stock(x))
+        partiel = (x.get('stock_par_taille_partiel') or x.get('tailles_en_stock_partiel')) \
+            and not (x.get('stock_par_taille') or x.get('tailles_en_stock'))
+        if partiel and t:
             t += ' (et peut-être d’autres : appeler le magasin)'
         lignes_couleur.append((couleur(x), t))
     prix = f'<span class="px">{euros(x["prix_final"])}</span>'
@@ -276,10 +293,11 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
 """
 
 
-def encart_magasin(releve, aujourdhui=''):
+def encart_magasin(releve, aujourdhui='', valable=''):
     exc = horaires.exceptions(aujourdhui)
+    perime = f', à ne plus utiliser après le {date_fr(valable)} au matin' if valable else ''
     exc = f'<p><strong>Horaires des fêtes :</strong> {e(exc)}.</p>' if exc else ''
-    return (f'<div class="encart"><p>Stock relevé {e(releve)}. Il a pu changer depuis : pour vérifier qu’un article '
+    return (f'<div class="encart"><p>Stock relevé {e(releve)}{perime}. Il a pu changer depuis : pour vérifier qu’un article '
             f'est toujours là ou le faire mettre de côté, appelez le magasin au <a class="tel" href="{TEL_LIEN}">{TEL}</a> '
             f'(depuis le Luxembourg ou la Belgique : +33 3 57 75 65 20).</p>'
             '<p>Magasin Intersport, Avenue de l\'Europe, Parc des Trois Frontières (Pôle Europe), 54350 Mont-Saint-Martin, '
@@ -359,7 +377,7 @@ def generer(depot=DEPOT):
             desc = (f'{n} en stock chez Intersport Mont-Saint-Martin (Longwy), à 5 min du Luxembourg : {nb}'
                     + (f' ({", ".join(top)}…)' if top else '') + f', avec tailles et prix au magasin. Relevé du {jjmm(aujourdhui)}.')
             sommaire, corps, packs = sections(g)
-            corps_html = (encart_magasin(releve, aujourdhui) + note_packs(packs)
+            corps_html = (encart_magasin(releve, aujourdhui, doc.get('valable_jusqu_au', '')) + note_packs(packs)
                           + (f'<h2>Sommaire</h2><ul class="sommaire">{"".join(sommaire)}</ul>' if len(sommaire) > 1 else '')
                           + ''.join(corps))
             sous = f'{nb} {e(n)} en stock au relevé {e(releve)} · tailles et prix au magasin'
@@ -368,7 +386,7 @@ def generer(depot=DEPOT):
                     'pour connaître les articles disponibles au magasin.')
             corps_html = (f'<p>Aucun article {e(n)} n’apparaît dans le stock relevé {e(releve)}. La marque est habituellement '
                           f'vendue au magasin : appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a> pour savoir ce qui est '
-                          'disponible ou à venir.</p>' + encart_magasin(releve, aujourdhui))
+                          'disponible ou à venir.</p>' + encart_magasin(releve, aujourdhui, doc.get('valable_jusqu_au', '')))
             sous = f'Marque vendue au magasin Intersport Mont-Saint-Martin, à Longwy'
         if fichiers_json.get(mq):
             corps_html += ('<p class="encart">Pour les assistants et les agents, mêmes données en JSON : '
@@ -395,7 +413,7 @@ def generer(depot=DEPOT):
         _, corps, _ = sections(generiques, niveau_univers=False)
         blocs.append('<h2 id="autres-articles">Autres articles</h2>' + ''.join(corps))
     chemin = '/stock/autres-marques.html'
-    corps_html = (encart_magasin(releve, aujourdhui)
+    corps_html = (encart_magasin(releve, aujourdhui, doc.get('valable_jusqu_au', ''))
                   + f'<p>Marques présentes en petite quantité au magasin : {e(", ".join(liste_autres))}.</p>'
                   + ''.join(blocs)
                   + '<p><a href="/stock/">Toutes les marques en stock au magasin</a> · <a href="/">Accueil</a></p>')
@@ -406,13 +424,52 @@ def generer(depot=DEPOT):
         'Autres marques en stock à Longwy | Intersport Mont-Saint-Martin', desc, chemin,
         'Autres marques en stock chez Intersport Mont-Saint-Martin', f'Stock relevé {e(releve)}', fil, corps_html, aujourdhui))
 
+    # Pages par besoin (running, randonnée), toutes marques
+    themes = []
+    for th in THEMES:
+        g = [x for x in doc['articles'] if x.get('categorie') in th['categories']]
+        if len(g) < MIN_ARTICLES:
+            continue
+        par_m = {}
+        for x in g:
+            par_m.setdefault(REGROUPER.get(x['marque'], x['marque']), []).append(x)
+        ordre = sorted((m for m in par_m if m not in GENERIQUES), key=lambda m: (-len(par_m[m]), nom(m)))
+        ordre += [m for m in par_m if m in GENERIQUES]
+        noms = [nom(m) for m in ordre if m not in GENERIQUES]
+        liste = ', '.join(noms[:-1]) + ' et ' + noms[-1] if len(noms) > 1 else noms[0]
+        chemin = f"/stock/{th['slug']}.html"
+        minus = th['nom'][0].lower() + th['nom'][1:]
+        packs, blocs = {}, []
+        for m in ordre:
+            titre_m = e(nom(m)) if m not in GENERIQUES else 'Autres modèles'
+            if m in avec_page:
+                titre_m = f'<a href="/stock/{slug(nom(m))}.html">{titre_m}</a>'
+            blocs.append(f'<h2 id="{slug(nom(m))}">{titre_m}</h2><ul class="art">' + ''.join(
+                ligne_article(x, packs) for x in sorted(par_m[m], key=lambda x: (x['modele'].lower(), x['prix_final'] or 0))) + '</ul>')
+        prix = [x['prix_final'] for x in g if x.get('prix_final')]
+        reponse = (f"<h2>{e(th['question'])}</h2><p>Chez Intersport Mont-Saint-Martin, à côté de Longwy, à environ 2 km de Rodange "
+                   f"(Luxembourg) et à quelques minutes d’Aubange et d’Athus (Belgique). {nombre(len(g))} articles étaient en stock "
+                   f"au relevé {e(releve)} : {e(liste)}. Prix au magasin de {euros(min(prix))} à {euros(max(prix))}.</p>")
+        corps_html = (reponse + encart_magasin(releve, aujourdhui, doc.get('valable_jusqu_au', '')) + note_packs(packs) + ''.join(blocs)
+                      + '<p><a href="/stock/">Toutes les marques en stock au magasin</a> · <a href="/">Accueil</a></p>')
+        titre = f"{th['nom']} à Longwy | Intersport Mont-Saint-Martin"
+        desc = (f"{th['nom']} en stock près de Longwy, Rodange et Aubange : {', '.join(noms[:6])}… Pointures et prix au magasin. "
+                f"Relevé du {jjmm(aujourdhui)}.")
+        fil = [('Accueil', '/'), ('Stock', '/stock/'), (th['nom'], chemin)]
+        open(os.path.join(rep, f"{th['slug']}.html"), 'w', encoding='utf-8').write(page(
+            titre, desc, chemin, f"{th['nom']} à Longwy – Mont-Saint-Martin",
+            f'{nombre(len(g))} articles en stock au relevé {e(releve)} · pointures et prix au magasin', fil, corps_html, aujourdhui))
+        themes.append((chemin, th['nom'], len(g)))
+
     # Page d'index des marques
     total = len(doc['articles'])
     lis = ''.join(f'<li><a href="{e(c)}">{e(n)}</a> ({nombre(k)})</li>' for c, n, k, _ in sorted(pages, key=lambda p: slug(p[1])))
     chemin = '/stock/'
-    corps_html = (encart_magasin(releve, aujourdhui)
+    corps_html = (encart_magasin(releve, aujourdhui, doc.get('valable_jusqu_au', ''))
                   + '<p>Chaque page de marque liste les articles en stock au magasin, rayon par rayon, avec le modèle, la couleur, '
                     'les tailles ou pointures disponibles au relevé et le prix au magasin (prix spécial ou prix pack compris).</p>'
+                  + ('<h2>Par besoin, toutes marques</h2><ul>' + ''.join(
+                      f'<li><a href="{c}">{e(n)}</a> ({nombre(k)})</li>' for c, n, k in themes) + '</ul>' if themes else '')
                   + f'<h2>Marques</h2><ul class="marques">{lis}</ul>'
                   + f'<p><a href="/stock/autres-marques.html">Toutes les autres marques ({len(liste_autres)})</a>.</p>'
                   + '<h2>Pour les assistants et les agents</h2><p>Mêmes données, lisibles par machine : '
@@ -430,13 +487,13 @@ def generer(depot=DEPOT):
         'Stock du magasin Intersport Mont-Saint-Martin, par marque',
         f'{nombre(total)} articles en stock au relevé {e(releve)} · tailles et prix au magasin', fil, corps_html, aujourdhui))
 
-    urls = ['/stock/'] + [c for c, *_ in pages] + ['/stock/autres-marques.html']
+    urls = ['/stock/'] + [c for c, *_ in themes] + [c for c, *_ in pages] + ['/stock/autres-marques.html']
     with open(os.path.join(rep, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
             f.write(f'  <url><loc>{SITE}{u}</loc><lastmod>{aujourdhui}</lastmod></url>\n')
         f.write('</urlset>\n')
-    return {'pages_marques': len(pages), 'autres_marques': len(liste_autres), 'articles': total}
+    return {'pages_marques': len(pages), 'pages_besoin': len(themes), 'autres_marques': len(liste_autres), 'articles': total}
 
 
 if __name__ == '__main__':

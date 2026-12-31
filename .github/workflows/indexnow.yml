@@ -22,6 +22,7 @@ on:
       - 'index.html'
       - 'atelier-velo/**'
       - 'cession-arme/**'
+      - 'de/**'
       - 'openapi.json'
       - 'images/**'
       - 'llms.txt'

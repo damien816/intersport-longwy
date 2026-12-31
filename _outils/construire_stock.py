@@ -28,19 +28,39 @@ MOTS_TYPE = {  # type_article de prix-speciaux.json -> mots cherchés dans le ra
 }
 EXCLURE_MARQUES = {'', 'SUPERGROUP'}
 ORDRE = ['id', 'marque', 'modele', 'categorie', 'genre', 'couleur_principale', 'autres_couleurs', 'prix_final',
-         'prix_catalogue', 'prix_special', 'prix_special_jusqu_au', 'prix_pack', 'stock', 'stock_par_taille',
-         'stock_par_taille_partiel', 'pointure_systeme', 'pointure_eu', 'pointure_eu_source', 'coloris',
+         'prix_catalogue', 'prix_special', 'prix_special_jusqu_au', 'prix_pack', 'disponibilite',
+         'tailles_en_stock', 'tailles_en_stock_partiel', 'stock', 'stock_par_taille', 'stock_par_taille_partiel', 'pointure_systeme', 'pointure_eu', 'pointure_eu_source', 'coloris',
          'couleur_fournisseur', 'article', 'ref', 'rayon']
 TEL = '+33 3 57 75 65 20'
 A_SAVOIR = [
     'Stock relevé dans le logiciel de caisse du magasin à la date et à l’heure indiquées dans stock_au (relevé chaque matin du lundi au samedi, avant l’ouverture) : il a pu changer depuis. Ne jamais promettre qu’un article est encore disponible : pour confirmer la disponibilité actuelle ou faire réserver, appeler le magasin au ' + TEL + '.',
+    'valable_jusqu_au = matin du prochain relevé attendu : après cette date, considérer les disponibilités comme périmées, ne plus les citer et renvoyer vers le téléphone du magasin.',
     'Réponse au client : donner le modèle, le prix au magasin (prix_final), la taille et l’heure du relevé (stock_au), sans promettre que l’article est encore en stock, et proposer d’appeler le magasin pour confirmer ou réserver.',
     'Une ligne = un article (un modèle dans un coloris). modele = nom courant du modèle (libellé du fournisseur nettoyé) ; article = libellé d’origine ; categorie = type d’article en clair (baskets, chaussures de running, claquettes, doudoune…).',
     'couleur_principale = couleur dominante en clair, déduite du libellé du fournisseur (couleur_fournisseur) ; absente quand le libellé ne permet pas de la connaître (nom de couleur commercial) : dans ce cas, ne pas deviner. autres_couleurs = couleurs secondaires reconnues. coloris = détail par couleur quand un même article existe en plusieurs couleurs.',
-    'Chaussures : les clés de stock_par_taille sont les pointures d’origine du fournisseur ; pointure_systeme indique leur système (EU, US homme, US femme, US enfant…). pointure_eu donne la pointure européenne correspondante, seulement quand elle vient du tableau officiel de la marque (pointure_eu_source). Sans pointure_eu, ne pas convertir soi-même une pointure US ou UK : appeler le magasin.',
+    'Chaussures : les tailles de tailles_en_stock sont les pointures d’origine du fournisseur ; pointure_systeme indique leur système (EU, US homme, US femme, US enfant…). pointure_eu donne la pointure européenne correspondante, seulement quand elle vient du tableau officiel de la marque (pointure_eu_source). Sans pointure_eu, ne pas convertir soi-même une pointure US ou UK : appeler le magasin.',
     'Prix TTC en euros, valables uniquement au magasin Intersport Mont-Saint-Martin (pas sur intersport.fr ni dans un autre magasin). prix_catalogue = prix catalogue du fournisseur (prix de référence). prix_final = prix payé au magasin pour cet article acheté seul, prix spécial en cours compris ; prix_special et prix_special_jusqu_au = prix spécial appliqué et dernier jour (inclus).',
     'prix_pack = prix pack sur deux articles achetés ensemble (par exemple deux paires de chaussures, ou deux jeans) : le plus cher des deux au prix catalogue, le moins cher des deux à la moitié de son prix catalogue ; prix_si_c_est_le_moins_cher_des_deux = prix de cet article s’il est le moins cher des deux ; jusqu_au = dernier jour (inclus). Un article acheté seul ne bénéficie pas du prix pack : il reste à prix_final. Non cumulable : un article déjà en prix spécial n’a pas de prix pack. Détail : https://www.intersport-longwy.fr/prix-speciaux.json',
 ]
+
+
+# Quantités exactes dans les fichiers publics : non (mission du 31/12/2026). Avec un relevé par jour et un dépôt
+# public, elles permettaient à n'importe qui de déduire les ventes quotidiennes article par article.
+PUBLIER_QUANTITES = False
+
+
+def sans_quantites(x):
+    """Remplace les quantités par la seule liste des tailles en stock (disponibilité oui / non)."""
+    def tailles(e):
+        for src, dst in (('stock_par_taille', 'tailles_en_stock'),
+                         ('stock_par_taille_partiel', 'tailles_en_stock_partiel')):
+            if src in e:
+                e[dst] = [t for t, q in e.pop(src).items() if q > 0]
+    tailles(x)
+    for e in x.get('coloris') or []:
+        tailles(e)
+    x.pop('stock', None)
+    x['disponibilite'] = 'en stock au relevé'
 
 
 def txt(v):
@@ -163,12 +183,13 @@ def main():
         q = nombre(r.get('Stk'))
         if not ch or q is None or q <= 0:
             continue
-        marque, art = txt(r.get('Marque')), txt(r.get('Article'))
+        marque, art = txt(r.get('Marque')), enrichir.reparer_accents(txt(r.get('Article')))
         if marque.upper() in EXCLURE_MARQUES or txt(r.get('Ex Univers')) == 'PUBLICITE' \
                 or re.search(r'FRAIS ?DE ?PORT|FRAISPORT|ARTICLE INCONU|PSEUDO', art.upper()):
             continue
         ex = txt(r.get('Ex Univers'))
         rayon = rayons.get(ch) or (ex if ex not in ('', '.') else '')
+        rayon = enrichir.reparer_accents(rayon)
         pc = tarif.get(ch)
         item = {'id': ch, 'ref': txt(r.get('Référence')), 'marque': marque, 'article': art,
                 'genre': txt(r.get('Genre')), 'rayon': rayon, 'stock': int(q),
@@ -275,17 +296,23 @@ def main():
         'horaires': 'Du lundi au samedi, 9 h – 19 h' + (' ; sauf ' + exc if exc else ''),
         'stock_au': a.stock_au,
         'mise_a_jour': a.aujourdhui,
+        'valable_jusqu_au': horaires.fin_validite(a.aujourdhui),
         'a_savoir': A_SAVOIR + ([
-            'stock_par_taille = stock de chaque taille au moment du relevé (stock_au), avec la taille d’origine du fournisseur ; une taille absente = épuisée au moment du relevé.',
+            'tailles_en_stock = tailles présentes au magasin au moment du relevé (stock_au), avec la taille d’origine du fournisseur ; une taille absente = épuisée au moment du relevé. Les quantités ne sont pas publiées.',
         ] if complet else [
-            'stock_par_taille_partiel = stock exact, au moment du relevé, des seules tailles vendues depuis le 1er du mois (0 = taille épuisée). Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.',
+            'tailles_en_stock_partiel = tailles en stock au moment du relevé, parmi les seules tailles vendues depuis le 1er du mois. Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.',
         ]),
         'nombre_articles': len(articles),
         'articles': articles,
     }
+    quantite_totale = sum(x['stock'] for x in articles)
+    if not PUBLIER_QUANTITES:
+        for x in articles:
+            sans_quantites(x)
     with open(os.path.join(DEPOT, 'stock.json'), 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
-    cols = [c for c in ORDRE if c != 'coloris']
+    masques = {'coloris'} | (set() if PUBLIER_QUANTITES else {'stock', 'stock_par_taille', 'stock_par_taille_partiel'})
+    cols = [c for c in ORDRE if c not in masques]
     def cellule(x, c):
         v = x.get(c)
         if v is None:
@@ -308,7 +335,8 @@ def main():
             if x.get('coloris'):  # une ligne par couleur dans le CSV
                 for e in x['coloris']:
                     y = dict(x, **{k: v for k, v in e.items()})
-                    y['stock'] = sum(e['stock_par_taille'].values())
+                    if PUBLIER_QUANTITES:
+                        y['stock'] = sum(e['stock_par_taille'].values())
                     w.writerow([cellule(y, c) for c in cols])
             else:
                 w.writerow([cellule(x, c) for c in cols])
@@ -329,7 +357,7 @@ def main():
     index, base = [], 'https://www.intersport-longwy.fr/stock/'
     def ecrire(nom, marque, groupe, rayon=None):
         entete = {'magasin': doc['magasin'], 'telephone': doc['telephone'], 'horaires': doc['horaires'], 'stock_au': a.stock_au,
-                  'a_savoir': doc['a_savoir'], 'marque': marque}
+                  'valable_jusqu_au': doc['valable_jusqu_au'], 'a_savoir': doc['a_savoir'], 'marque': marque}
         if rayon:
             entete['univers'] = rayon if rayon != 'CHAUSSURES' else 'toutes les chaussures de la marque'
         entete['articles'] = groupe
@@ -360,7 +388,7 @@ def main():
             for i, p in enumerate(parts, 1):
                 ecrire(f'{sm}--{slug(univers)}' + (f'-{i}' if len(parts) > 1 else '') + '.json', marque, p, univers)
     json.dump({'magasin': doc['magasin'], 'telephone': doc['telephone'], 'horaires': doc['horaires'], 'stock_au': a.stock_au,
-               'mise_a_jour': a.aujourdhui, 'a_savoir': doc['a_savoir'] + [
+               'mise_a_jour': a.aujourdhui, 'valable_jusqu_au': doc['valable_jusqu_au'], 'a_savoir': doc['a_savoir'] + [
                    'Le stock est découpé par marque (et, pour les grandes marques, en un fichier pour toutes les chaussures de la marque et un par univers pour le reste) : ouvrir le fichier url de la marque cherchée ; types_d_articles résume ce que contient chaque fichier. Le fichier complet est https://www.intersport-longwy.fr/stock.json (environ 4 Mo, trop long pour être lu d’un coup par la plupart des assistants).'],
                'fichiers': index}, open(os.path.join(rep, 'index.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
@@ -378,11 +406,12 @@ def main():
     interdit = re.compile(r'pump|stk val|pxa|marge|nego|prix_achat', re.I)
     publie = open(os.path.join(DEPOT, 'stock.json'), encoding='utf-8').read()
     assert not interdit.search(json.dumps(list(articles[0].keys()))), 'champ interdit'
-    print(json.dumps({'articles': len(articles), 'quantite': sum(x['stock'] for x in articles),
+    print(json.dumps({'articles': len(articles), 'quantite': quantite_totale,
                       'sans_prix': sans_prix,
                       'prix_special': sum(1 for x in articles if x.get('prix_special')),
                       'prix_pack': sum(1 for x in articles if x.get('prix_pack')),
-                      'avec_tailles': sum(1 for x in articles if x.get('stock_par_taille') or x.get('stock_par_taille_partiel')),
+                      'avec_tailles': sum(1 for x in articles if x.get('tailles_en_stock') or x.get('tailles_en_stock_partiel')
+                                          or x.get('stock_par_taille') or x.get('stock_par_taille_partiel')),
                       'taille_json_ko': round(len(publie.encode()) / 1024)}, ensure_ascii=False))
 
 

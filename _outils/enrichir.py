@@ -7,6 +7,13 @@ import re
 
 # ---------------------------------------------------------------- chaussures
 
+def reparer_accents(s):
+    """Libellés de rayon mal encodés par l'export (« Ã€ AIR » -> « À AIR »)."""
+    for a, b in (('Ã€', 'À'), ('Ãˆ', 'È'), ('Ã‰', 'É'), ('Ã¨', 'è'), ('Ã©', 'é'), ('ÃŠ', 'Ê')):
+        s = s.replace(a, b)
+    return s
+
+
 FAMILLES_ACCESSOIRES = {'ENTRETIEN', 'LACETS', 'SEMELLES', 'CHAUSSETTES', 'COUVRE-CHAUSSURES', 'BAGAGERIE',
                         'CRAMPONS/LACETS', 'LACETS/CRAMPONS'}
 RAYONS_CHAUSSURES = [
@@ -25,6 +32,7 @@ RAYONS_CHAUSSURES = [
     (r'^(NATATION|PISCINE PLAGE) / CLAQUETTES', 'claquettes'),
     (r"^(NATATION|SPORTS D'EAU|SPORTS D EAU) / CHAUSSONS", "chaussons d'eau"),
     (r'^PLAGE / [^/]+ / TONGUES', 'tongs'),
+    (r'^RANDONNEE / [^/]+ / TIGE', 'chaussures de randonnée'),
     (r'^RANDONNEE / [^/]+ / SANDALES', 'sandales'),
     (r'^RANDONNEE / [^/]+ / BOTTES', 'bottes de pluie'),
 ]
