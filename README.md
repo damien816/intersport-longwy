@@ -35,11 +35,11 @@ Pages statiques publiées par GitHub Pages, mises à jour par Claude.
 
 - `images/facade-16x9.jpg` (et `-836` pour mobile), `facade-4x3.jpg`, `facade-1x1.jpg` : haut de l'accueil et champ `image` du JSON-LD du magasin. `images/magasin.jpg` (1200 × 630) : aperçu de partage de l'accueil et des pages du stock ; `magasin.png` (ancien visuel) reste en ligne pour les partages déjà faits. Pour changer la photo, remplacer ces fichiers en gardant les noms et les dimensions.
 
-## Améliorations pour les assistants IA (préparées le 31/12/2026, à publier après accord de Damien)
+## Améliorations pour les assistants IA (en ligne depuis le 31/12/2026, accord de Damien)
 
 - Quantités : `PUBLIER_QUANTITES = False` dans `construire_stock.py`. Les fichiers publics donnent `disponibilite` et `tailles_en_stock` (liste), plus jamais les quantités. Repasser à `True` pour revenir à l'ancien format.
 - Validité : `valable_jusqu_au` (`horaires.fin_validite`) = jour du prochain relevé attendu ; repris dans les JSON et dans les pages.
 - Chaussures de randonnée : les rayons « RANDONNEE / … / TIGE BASSE, MID, HAUTE » sont classés « chaussures de randonnée » (avant : « tige basse », et exclues à tort du prix pack chaussures).
 - Pages par besoin : `THEMES` dans `pages_html.py` (running et trail, randonnée), écrites chaque matin dans `stock/`. En ajouter seulement si la mesure montre un intérêt.
 - Page allemande : `de/index.html`, écrite par `_outils/page_de.py` à partir de `atelier-velo/tarifs.json` ; à relancer après un changement de tarif.
-- Mise en ligne : fusionner la branche juste avant le relevé du matin, car les pages par besoin n'existent qu'après son passage. Retour arrière : `git revert` du commit, puis relancer le relevé.
+- Retour arrière : `git revert` des commits 78e6d5e et a20bbe3, puis relancer le relevé. Version d’avant : 489b5db. Ne pas republier les quantités sans l’accord de Damien.
