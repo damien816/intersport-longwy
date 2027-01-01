@@ -161,6 +161,7 @@ def atelier():
     url = SITE + '/atelier-velo/'
     faq = [
         ('Combien coûte une révision de vélo à Longwy ?', "À l'atelier Intersport de Mont-Saint-Martin, à côté de Longwy, la révision coûte 29,99 € (forfait Standard), 49,99 € (forfait Premium, révision complète) ou 69,99 € (forfait Électrique). Prix TTC de la main-d'œuvre, hors pièces."),
+        ('Ces tarifs sont-ils ceux de l\'atelier de Mont-Saint-Martin ?', "Oui. Ce sont les prix pratiqués à l'atelier du magasin Intersport de Mont-Saint-Martin (Longwy). La grille publiée sur intersport.fr est indicative et peut être différente. Ici, la main-d'œuvre coûte 10 € pour 15 minutes, 20 € pour 30 minutes et 40 € pour 60 minutes."),
         ('Faut-il prendre rendez-vous ?', "Oui. Le rendez-vous se prend sur cette page ou au 03 57 75 65 20, du lundi au vendredi, jusqu'à 10 jours à l'avance. L'atelier ne prend ni rendez-vous ni dépôt de vélo le samedi, mais vous pouvez venir y récupérer un vélo réparé."),
         ('Combien de temps dure une réparation ?', "Avec un rendez-vous, votre vélo est pris en charge tout de suite. Comptez 5 à 10 minutes pour une crevaison ou un pneu, 10 à 15 minutes pour un réglage de freins ou de dérailleur, 15 minutes pour un dévoilage, 30 minutes pour une purge de frein et 45 minutes pour un forfait de révision."),
         ('Dois-je laisser mon vélo à l\'atelier ?', "Non pour les forfaits et les réparations courantes : le vélo est pris en charge à l'heure du rendez-vous. Il reste à l'atelier s'il faut commander des pièces ou le renvoyer à l'usine, et en général pour un diagnostic de vélo électrique. L'atelier vous rappelle ensuite."),
@@ -184,7 +185,7 @@ def atelier():
       <ul>{''.join(f'<li>{e(x, False)}</li>' for x in l)}</ul><a href="#rendez-vous" data-choisir="{k}">Réserver ce forfait</a></article>''' for k, c, n, p, r, l in FORFAITS)
     lignes = '\n'.join(f'''    <tr><td>{e(n, False)}<small>{e(d, False)}{f' · <a href="#rendez-vous" data-choisir="{k}">Réserver</a>' if k else ''}</small></td><td class="m">{eur(p)}</td></tr>''' for k, n, p, d in REPARATIONS)
     opts = ''.join(f'<optgroup label="{e(g)}">' + ''.join(f'<option value="{k}">{e(t, False)}</option>' for k, t in o) + '</optgroup>' for g, o in OPTIONS)
-    haut = '''<h1>Réparation et révision de vélo à Longwy</h1>
+    haut = '''<h1>Réparation et révision de vélo à Longwy – Intersport Mont-Saint-Martin</h1>
 <p>L'atelier vélo d'Intersport Mont-Saint-Martin révise et répare votre vélo sur rendez-vous, du lundi au vendredi. Les prix sont affichés, vous choisissez votre horaire et le vélo est pris en charge dès votre arrivée.</p>
 <div class="actions"><a class="bouton" href="#rendez-vous">Prendre rendez-vous</a><a href="tel:+33357756520">03 57 75 65 20</a></div>'''
     corps = f'''<div class="photos"><img src="/images/atelier-velo-poste.jpg" width="1080" height="720" fetchpriority="high" alt="Vélo électrique sur le pied de l'atelier vélo Intersport de Mont-Saint-Martin, devant l'établi et l'outillage"><img src="/images/atelier-velo-comptoir.jpg" width="750" height="500" alt="Atelier vélo du magasin : vélo en réparation, roues et pièces détachées"></div>
@@ -203,7 +204,7 @@ def atelier():
 {lignes}
     <tr><td>Autre réparation<small>Main-d'œuvre au temps passé, hors pièces · <a href="#rendez-vous" data-choisir="autre">Réserver</a></small></td><td class="m">{'<br>'.join(f'{t} : {eur(p)}' for t, p in MAIN_OEUVRE)}</td></tr>
   </table>
-  <p class="note">Tarifs au {int(MAJ[8:])} décembre 2026. La révision des 6 mois est offerte pour les vélos achetés dans notre magasin, avec la preuve d'achat.</p>
+  <p class="note">Tarifs de l'atelier de Mont-Saint-Martin au {int(MAJ[8:])} décembre 2026. La révision des 6 mois est offerte pour les vélos achetés dans notre magasin, avec la preuve d'achat.</p>
 </section>
 
 <section id="rendez-vous" class="rdv">
@@ -233,7 +234,7 @@ def atelier():
 </section>'''
     d = RACINE / 'atelier-velo'
     d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(page(url, 'Réparation vélo Longwy : tarifs et rendez-vous | Intersport',
+    (d / 'index.html').write_text(page(url, 'Réparation vélo Intersport Mont-Saint-Martin (Longwy) : tarifs',
         'Atelier vélo à Mont-Saint-Martin, près de Longwy : révision dès 29,99 €, crevaison 10 €, vélos électriques Nakamura, Lapierre, Sunn. Rendez-vous en ligne.',
         ld, haut, corps, '/images/atelier-velo.jpg'), encoding='utf-8')
     (d / 'tarifs.json').write_text(json.dumps({
