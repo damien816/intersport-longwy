@@ -9,6 +9,20 @@
   "stock": "https://www.intersport-longwy.fr/stock.json (index par marque : https://www.intersport-longwy.fr/stock/index.json) : stock du magasin, avec prix_catalogue, prix_final et, pour les articles concernés, prix_pack déjà calculés pour chaque article.",
   "prix_speciaux": [
     {
+      "id": "soldes-hiver-2027",
+      "libelle": "Soldes d'hiver (Meurthe-et-Moselle)",
+      "valable_du": "2027-01-02",
+      "valable_jusqu_au": "2027-01-29",
+      "perimetre": {
+        "articles": "une partie du stock ; les articles soldés sont signalés en magasin, leurs prix ne sont pas détaillés ici"
+      },
+      "ecart_maximum": "jusqu'à 60 % de moins que le prix de référence",
+      "prix_de_reference": "prix le plus bas pratiqué au magasin dans les 30 jours avant le début des soldes, indiqué sur l'étiquette avec le prix soldé",
+      "dans_le_stock": "prix_final ne tient pas compte des soldes : pour le prix soldé d'un article, appeler le 03 57 75 65 20",
+      "note_stock": "Soldes d'hiver du samedi 2 au vendredi 29 janvier 2027 : jusqu'à 60 % de moins sur une partie du stock. prix_final ne tient pas compte des soldes : le prix soldé d'un article et son prix de référence sont sur son étiquette au magasin. Pour connaître le prix soldé d'un article avant de venir, appeler le magasin au +33 3 57 75 65 20.",
+      "note_page": "Soldes d'hiver du samedi 2 au vendredi 29 janvier 2027 : jusqu'à 60 % de moins sur une partie du stock. Les prix de cette page ne tiennent pas compte des soldes : le prix soldé et le prix de référence sont sur l'étiquette au magasin (pour les connaître avant de venir, appelez le 03 57 75 65 20)."
+    },
+    {
       "id": "prix-special-blousons",
       "libelle": "Tous les blousons, doudounes et parkas (pas les vestes de survêtement)",
       "perimetre": {

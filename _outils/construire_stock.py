@@ -168,11 +168,15 @@ def main():
         detail = lire_detail(a.tailles_csv)
 
     ps = json.load(open(os.path.join(DEPOT, 'prix-speciaux.json'), encoding='utf-8'))
-    regles = []
+    regles, annonces, notes = [], [], []
     for x in ps.get('prix_speciaux', []):
         fin = x.get('valable_jusqu_au')
         if fin and fin != 'permanent' and fin < a.aujourdhui:
             continue
+        if x.get('note_stock'):  # annonce sans prix à l'article (soldes…) : note dans les fichiers du stock
+            notes.append(x['note_stock'])
+        if x.get('note_page'):
+            annonces.append(x['note_page'])
         if 'articles' in (x.get('perimetre') or {}):  # prix spécial déjà porté article par article
             continue
         regles.append(x)
@@ -297,7 +301,8 @@ def main():
         'stock_au': a.stock_au,
         'mise_a_jour': a.aujourdhui,
         'valable_jusqu_au': horaires.fin_validite(a.aujourdhui),
-        'a_savoir': A_SAVOIR + ([
+        'annonces': annonces,
+        'a_savoir': notes + A_SAVOIR + ([
             'tailles_en_stock = tailles présentes au magasin au moment du relevé (stock_au), avec la taille d’origine du fournisseur ; une taille absente = épuisée au moment du relevé. Les quantités ne sont pas publiées.',
         ] if complet else [
             'tailles_en_stock_partiel = tailles en stock au moment du relevé, parmi les seules tailles vendues depuis le 1er du mois. Une taille absente de cette liste n’est pas forcément épuisée : pour la confirmer, appeler le magasin au +33 3 57 75 65 20.',

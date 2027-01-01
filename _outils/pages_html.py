@@ -293,8 +293,12 @@ def page(titre, description, chemin, h1, sous_titre, fil, corps, aujourdhui):
 """
 
 
+ANNONCES = []  # notes des annonces en cours (soldes…), lues dans stock.json par generer()
+
+
 def encart_magasin(releve, aujourdhui='', valable=''):
     exc = horaires.exceptions(aujourdhui)
+    ann = ''.join(f'<p><strong>{e(t)}</strong></p>' for t in ANNONCES)
     perime = f', à ne plus utiliser après le {date_fr(valable)} au matin' if valable else ''
     exc = f'<p><strong>Horaires des fêtes :</strong> {e(exc)}.</p>' if exc else ''
     return (f'<div class="encart"><p>Stock relevé {e(releve)}{perime}. Il a pu changer depuis : pour vérifier qu’un article '
@@ -304,11 +308,12 @@ def encart_magasin(releve, aujourdhui='', valable=''):
             'à côté de Longwy, face à l\'hypermarché Auchan et à 2 km du Luxembourg. Ouvert du lundi au samedi de 9 h à 19 h, '
             'parking gratuit. <a href="https://www.google.com/maps/search/?api=1&amp;query=Intersport%20Mont-Saint-Martin'
             '&amp;query_place_id=ChIJfZcl_h_I6kcRUQCZpobhpyc">Itinéraire</a>. '
-            f'Prix TTC valables au magasin uniquement.</p>{exc}</div>')
+            f'Prix TTC valables au magasin uniquement.</p>{ann}{exc}</div>')
 
 
 def generer(depot=DEPOT):
     doc = json.load(open(os.path.join(depot, 'stock.json'), encoding='utf-8'))
+    ANNONCES[:] = doc.get('annonces') or []
     rep = os.path.join(depot, 'stock')
     os.makedirs(rep, exist_ok=True)
     aujourdhui = doc.get('mise_a_jour') or datetime.date.today().isoformat()

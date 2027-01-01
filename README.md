@@ -15,6 +15,7 @@ Pages statiques publiées par GitHub Pages, mises à jour par Claude.
 - Données structurées de l'accueil : deux `Dataset` (stock et prix spéciaux) avec `description`, `creator`, `license` (CC BY 4.0, décision du 19/12/2026, voir mentions légales) ; FAQ balisée = FAQ visible (règle Google).
 - Construction : `_outils/construire_stock.py` (le dossier `_outils` n'est pas publié par GitHub Pages). Jamais de prix d'achat, de PUMP, de valeur de stock ni de marge dans les fichiers publiés.
 - Horaires exceptionnels : `_outils/horaires.py` (repris dans `stock.json`, `stock/*.json` et les pages du stock, chaque date disparaît une fois passée), à saisir aussi dans `index.html` (JSON-LD, tableau avec `data-fin`, FAQ balisée = FAQ visible) et `llms.txt`.
+- Annonce sans prix à l'article (soldes…) : offre de `prix-speciaux.json` avec `perimetre.articles` (jamais appliquée aux prix) et `note_stock` / `note_page` (ajoutées aux `a_savoir` du stock et à l'encart des pages tant que `valable_jusqu_au` n'est pas passé) ; sur l'accueil, paragraphe avec `data-fin`.
 - Prix spéciaux : `prix-speciaux.json` (vocabulaire : « prix spécial », jamais « promotion », « remise » ni « réduction » ; prix de référence = prix catalogue du fournisseur).
 
 ## Pages d'erreur et anciennes adresses (20/12/2026)
