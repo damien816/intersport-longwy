@@ -4,10 +4,6 @@ Chaque ligne disparaît d'elle-même des fichiers du stock une fois la date pass
 que index.html (JSON-LD specialOpeningHoursSpecification, tableau des horaires, FAQ) et llms.txt.
 """
 EXCEPTIONS = [  # (date, texte)
-    ('2026-12-24', 'jeudi 24 décembre 2026 : 9 h – 17 h 30'),
-    ('2026-12-25', 'vendredi 25 décembre 2026 : fermé'),
-    ('2026-12-31', 'jeudi 31 décembre 2026 : 9 h – 17 h 30'),
-    ('2027-01-01', 'vendredi 1er janvier 2027 : fermé'),
 ]
 
 
