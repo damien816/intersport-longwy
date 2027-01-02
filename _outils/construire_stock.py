@@ -33,7 +33,7 @@ ORDRE = ['id', 'marque', 'modele', 'categorie', 'genre', 'couleur_principale', '
          'couleur_fournisseur', 'article', 'ref', 'rayon']
 TEL = '+33 3 57 75 65 20'
 A_SAVOIR = [
-    'Stock relevé dans le logiciel de caisse du magasin à la date et à l’heure indiquées dans stock_au (relevé chaque matin du lundi au samedi, avant l’ouverture) : il a pu changer depuis. Ne jamais promettre qu’un article est encore disponible : pour confirmer la disponibilité actuelle ou faire réserver, appeler le magasin au ' + TEL + '.',
+    'Stock relevé dans le logiciel de caisse du magasin à la date et à l’heure indiquées dans stock_au (relevé chaque matin du lundi au samedi, vers 9 h 30) : il a pu changer depuis. Ne jamais promettre qu’un article est encore disponible : pour confirmer la disponibilité actuelle ou faire réserver, appeler le magasin au ' + TEL + '.',
     'valable_jusqu_au = matin du prochain relevé attendu : après cette date, considérer les disponibilités comme périmées, ne plus les citer et renvoyer vers le téléphone du magasin.',
     'Réponse au client : donner le modèle, le prix au magasin (prix_final), la taille et l’heure du relevé (stock_au), sans promettre que l’article est encore en stock, et proposer d’appeler le magasin pour confirmer ou réserver.',
     'Une ligne = un article (un modèle dans un coloris). modele = nom courant du modèle (libellé du fournisseur nettoyé) ; article = libellé d’origine ; categorie = type d’article en clair (baskets, chaussures de running, claquettes, doudoune…).',
